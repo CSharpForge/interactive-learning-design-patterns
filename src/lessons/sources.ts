@@ -50,6 +50,13 @@ export const READING: Record<string, Reading[]> = {
   'facade': [{ book: 'hf', chapter: 7 }],
   'flyweight': [{ book: 'hf', chapter: 'A' }],
   'proxy': [{ book: 'gof', chapter: 4 }, { book: 'hf', chapter: 11 }],
+  // Behavioural patterns: only Chain of Responsibility's place in Design Patterns chapter 5 is confirmed (its free
+  // excerpt); no source we could reach lists the others' chapter, so they cite Head First alone.
+  'strategy': [{ book: 'hf', chapter: 1 }],
+  'template-method': [{ book: 'hf', chapter: 8 }],
+  'state': [{ book: 'hf', chapter: 10 }],
+  'command': [{ book: 'hf', chapter: 6 }],
+  'iterator': [{ book: 'hf', chapter: 9 }],
 }
 
 /** Lessons no book on the list covers, and why; they rest on their official page instead. */
@@ -61,4 +68,6 @@ export const SOURCES: Record<string, Source[]> = {
   'prototype': [{ label: "Microsoft Learn: Object.MemberwiseClone method", url: "https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone" }],
   'singleton': [{ label: "Microsoft Learn: Lazy initialization", url: "https://learn.microsoft.com/dotnet/framework/performance/lazy-initialization" }],
   'decorator': [{ label: "Microsoft Learn: Compose streams", url: "https://learn.microsoft.com/dotnet/standard/io/composing-streams" }],
+  'strategy': [{ label: "Microsoft Learn: IComparer<T> interface", url: "https://learn.microsoft.com/dotnet/api/system.collections.generic.icomparer-1" }],
+  'iterator': [{ label: "Microsoft Learn: Iterators", url: "https://learn.microsoft.com/dotnet/csharp/iterators" }],
 }

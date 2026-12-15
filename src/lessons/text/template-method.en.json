@@ -1,0 +1,107 @@
+{
+  "title": "Template Method",
+  "body": "Importing rows always goes parse, validate, save. Fix that order once in a base class and let each format fill in only the parsing, or let every importer write all the steps itself.",
+  "notice": "With a template method the base class owns the order of steps, so validation can never be skipped. Each format writes one step. Copies of the whole algorithm drift apart.",
+  "controls": {
+    "format": {
+      "label": "File format",
+      "options": {
+        "csv": "CSV",
+        "json": "JSON"
+      }
+    },
+    "useTemplate": {
+      "label": "Fix the steps in a base class"
+    }
+  },
+  "steps": {
+    "import": {
+      "short": "Import",
+      "title": "{{rows}} rows arrive",
+      "body": "A file with {{rows}} rows comes in. One of them has an email with no @ in it.",
+      "changed": "Rows in: {{rows}} · bad: {{bad}}"
+    },
+    "parse": {
+      "short": "Parse",
+      "title": "{{Fmt}} parses the text",
+      "body": "Turning text into rows is the one step that depends on the format, so {{Fmt}} writes it.",
+      "changed": "Rows parsed: {{rows}}"
+    },
+    "validate": {
+      "short": "Validate",
+      "title": "Bad rows are dropped",
+      "body": "The row with no @ in its email fails the check and is left out.",
+      "changed": "Rows left: {{good}}"
+    },
+    "skipValidate": {
+      "short": "Validate",
+      "title": "Validation never runs",
+      "body": "Whoever wrote JsonImporter copied the steps and left out the check. Nothing forces it to be there.",
+      "changed": "Validate: skipped"
+    },
+    "save": {
+      "short": "Save",
+      "title": "The rows are saved",
+      "body": "Whatever came through the earlier steps is written to the database.",
+      "changed": "Save: done"
+    },
+    "result": {
+      "short": "Result",
+      "title": "{{good}} good rows saved",
+      "body": "Only rows that passed the check reached the database.",
+      "changed": "Bad rows saved: 0"
+    },
+    "resultBad": {
+      "short": "Result",
+      "title": "A bad row is in the database",
+      "body": "All {{rows}} rows were saved, the broken email with them. The CSV importer would have caught it.",
+      "changed": "Bad rows saved: {{bad}}"
+    },
+    "add": {
+      "short": "Add",
+      "title": "A new format writes one method",
+      "body": "An XmlImporter would override Parse and nothing else. It gets validation and saving, in the right order, for free.",
+      "changed": "Steps each format writes: 1"
+    },
+    "why": {
+      "short": "Why",
+      "title": "The base class owns the order",
+      "body": "A template method writes the steps of an algorithm once and leaves some of them for subclasses to fill in. The order cannot be changed or skipped.",
+      "changed": "Order of steps lives in: Importer"
+    },
+    "copies": {
+      "short": "Copies",
+      "title": "Every importer repeats the steps",
+      "body": "Each importer has its own copy of parse, validate and save. A fix to one copy does not reach the others.",
+      "changed": "Copies of the algorithm: 2"
+    },
+    "whyHard": {
+      "short": "Why",
+      "title": "Nothing keeps the copies in line",
+      "body": "When the order of steps lives in every subclass, each one can get it wrong. Writing it once in a base class is what Template Method does.",
+      "changed": "Order of steps lives in: every importer"
+    }
+  },
+  "deeper": {
+    "book": {
+      "title": "Encapsulating an algorithm",
+      "body": "Head First Design Patterns gives Template Method its own chapter (chapter 8, \"Encapsulating Algorithms\"), about writing the steps of an algorithm once and letting subclasses supply some of them."
+    },
+    "a": {
+      "title": "Abstract steps and hooks",
+      "body": "Parse is abstract: every importer must write it. A base class can also offer hooks: virtual methods that do nothing by default, which a subclass may override, for example to clean the text before parsing."
+    },
+    "b": {
+      "title": "Template Method or Strategy?",
+      "body": "Template Method varies steps through inheritance, fixed when the class is written. Strategy varies a whole algorithm through an object passed in at run time. Both keep the shared part in one place."
+    }
+  },
+  "quiz": {
+    "q": "Why can a CSV or JSON importer not skip validation in the template version?",
+    "a": "Validate is called by Import in the base class, which subclasses do not override",
+    "b": "The compiler checks that each subclass calls Validate",
+    "c": "Validate runs inside Parse",
+    "answer": "a",
+    "why": "Import is written once in the base class and always calls Parse, then Validate, then Save. Subclasses only supply Parse."
+  }
+}

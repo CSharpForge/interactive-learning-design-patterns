@@ -14,7 +14,11 @@ one topic, short visual lessons, original content). Only app-specific notes live
      Prototype (shallow/deep), Singleton (thread-safe toggle).
   3. Composing objects (8-14, wave 2): Adapter, Bridge, Composite (new `tree` scene), Decorator (stack of streams),
      Facade, Flyweight, Proxy. Facade and Flyweight cite Head First only (their GoF chapter could not be verified).
-  4. Wave 3: behavioural (15-25).
+  4. Choosing behaviour (15-19, wave 3a): Strategy (IComparer leaderboard), Template Method (importers), State (order
+     lifecycle), Command (editor undo, stack scene), Iterator (playlists, yield return).
+  5. Objects working together (20-25, wave 3b): Observer, Chain of Responsibility, Mediator, Memento, Visitor, Interpreter.
+  Behavioural lessons cite Head First only, except Chain of Responsibility (GoF ch. 5 is confirmed by its free excerpt):
+  no reachable source lists which chapter holds the other behavioural patterns.
 - Code panel: every lesson has `code: { lang: 'C#', source(params) }` (snippets in `src/lessons/code/*.cs`, imported
   with `?raw`), and each step may set `lines` (1-based) to light up. Find line numbers with `lineNos()` in
   `helpers.ts`, never hard-code them. Tests check every highlighted line exists.

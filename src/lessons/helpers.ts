@@ -83,6 +83,33 @@ const STYLE: Record<string, { icon: string; hue: Hue }> = {
   dashboard: { icon: 'tv', hue: 'violet' },
   proxy: { icon: 'lock', hue: 'butter' },
   store: { icon: 'cache', hue: 'sky' },
+  // lesson 15
+  board: { icon: 'tv', hue: 'violet' },
+  ana: { icon: 'users', hue: 'sky' },
+  ben: { icon: 'users', hue: 'mint' },
+  cy: { icon: 'users', hue: 'butter' },
+  dee: { icon: 'users', hue: 'peach' },
+  // lesson 16
+  rText: { icon: 'doc', hue: 'sky' },
+  parse: { icon: 'build', hue: 'butter' },
+  validate: { icon: 'gate', hue: 'mint' },
+  save: { icon: 'cache', hue: 'violet' },
+  // lesson 17
+  sPending: { icon: 'inbox', hue: 'sky' },
+  sPaid: { icon: 'card', hue: 'butter' },
+  sShipped: { icon: 'deploy', hue: 'mint' },
+  sCancelled: { icon: 'undo', hue: 'peach' },
+  // lesson 18 (stack layers use the hue only)
+  h3: { icon: 'doc', hue: 'peach' },
+  h2: { icon: 'doc', hue: 'mint' },
+  h1: { icon: 'doc', hue: 'butter' },
+  docText: { icon: 'doc', hue: 'violet' },
+  // lesson 19
+  song1: { icon: 'phone', hue: 'sky' },
+  song2: { icon: 'phone', hue: 'mint' },
+  song3: { icon: 'phone', hue: 'butter' },
+  song4: { icon: 'phone', hue: 'peach' },
+  song5: { icon: 'phone', hue: 'violet' },
 }
 
 /** A route scene: node ids in order, a status per node, where the marker is, and what it carries. */
@@ -153,4 +180,14 @@ export function stack(ids: string[], st: Record<string, Status>, chips: Record<s
 export function dropLines(source: string, drop: number[]): string {
   const gone = new Set(drop)
   return source.split('\n').filter((_, i) => !gone.has(i + 1)).join('\n')
+}
+
+/** Line numbers of a top-level class block (from its declaration to its closing brace) plus the blank line before it. */
+export function classBlock(source: string, header: string): number[] {
+  const lines = source.split('\n')
+  const start = lines.findIndex((l) => l.startsWith(header))
+  if (start < 0) return []
+  const end = lines.findIndex((l, i) => i > start && l === '}')
+  const from = start > 0 && lines[start - 1] === '' ? start - 1 : start
+  return Array.from({ length: end - from + 1 }, (_, i) => from + i + 1)
 }

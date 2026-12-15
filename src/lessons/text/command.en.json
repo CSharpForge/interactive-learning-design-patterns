@@ -1,0 +1,79 @@
+{
+  "title": "Command",
+  "body": "An editor types \"Hi\", types \" there\", then makes it all upper case. Turn each action into an object kept in a history, and undo becomes easy. Call methods directly, and nothing remembers what happened.",
+  "notice": "Watch the stack: each command is an object that knows how to do and undo itself. Undo pops the newest one and reverses it. Without commands, there is nothing to pop.",
+  "controls": {
+    "undos": {
+      "label": "Undo presses"
+    },
+    "useCommand": {
+      "label": "Turn actions into command objects"
+    }
+  },
+  "steps": {
+    "run": {
+      "short": "Run",
+      "title": "Run {{cmd}}",
+      "body": "The editor runs the command and pushes it onto the history. The text is now \"{{text}}\".",
+      "changed": "Text: \"{{text}}\""
+    },
+    "runDirect": {
+      "short": "Call",
+      "title": "Call {{cmd}}",
+      "body": "The editor changes the text straight away and keeps no record. The text is now \"{{text}}\".",
+      "changed": "Text: \"{{text}}\""
+    },
+    "undo": {
+      "short": "Undo",
+      "title": "Undo {{cmd}}",
+      "body": "Undo pops the newest command and calls its Undo. The text goes back to \"{{text}}\".",
+      "changed": "Text: \"{{text}}\""
+    },
+    "queue": {
+      "short": "More",
+      "title": "Commands are just objects",
+      "body": "Because each action is an object, the editor can also log it, send it to a queue, or replay the history later. None of this needs the editor to know what the commands do.",
+      "changed": "History: a list you can keep"
+    },
+    "why": {
+      "short": "Why",
+      "title": "Turn a request into an object",
+      "body": "The Command pattern wraps an action and what it needs in an object, so it can be stored, undone, queued or replayed.",
+      "changed": "Editor knows: ICommand"
+    },
+    "undoHard": {
+      "short": "Undo",
+      "title": "Undo has nothing to work with",
+      "body": "The editor only has the final text. It does not know what was typed or what MakeUpper replaced, so it cannot step back.",
+      "changed": "Commands in history: 0"
+    },
+    "whyHard": {
+      "short": "Why",
+      "title": "Actions vanish once done",
+      "body": "A method call leaves no trace. Turning each action into an object that knows how to undo itself is what the Command pattern does.",
+      "changed": "Undo: impossible"
+    }
+  },
+  "deeper": {
+    "book": {
+      "title": "Encapsulating invocation",
+      "body": "Head First Design Patterns gives Command its own chapter (chapter 6, \"Encapsulating Invocation\"), about wrapping a request in an object so it can be passed around and run later."
+    },
+    "a": {
+      "title": "Undo needs memory",
+      "body": "TypeText can undo by cutting off what it added. MakeUpper cannot work backwards, so it saves the text before it runs. Each command decides what it must remember to undo itself."
+    },
+    "b": {
+      "title": "Commands you meet in .NET",
+      "body": "WPF's ICommand ties buttons and menu items to command objects, and many apps send commands through a message queue. The idea is the same: the action is data you can hand to someone else."
+    }
+  },
+  "quiz": {
+    "q": "Why can the command version undo MakeUpper but the direct version cannot?",
+    "a": "MakeUpper is faster as a command",
+    "b": "The MakeUpper command saved the text before it ran, and sits in the history",
+    "c": "The direct version has no MakeUpper method",
+    "answer": "b",
+    "why": "A command object remembers what it needs and is kept in the history, so Undo can find it and reverse it."
+  }
+}

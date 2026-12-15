@@ -1,0 +1,102 @@
+{
+  "title": "Strategy",
+  "body": "A leaderboard can rank players by score, by time or by name. Hand it the ranking rule as an object, or keep every rule inside one switch.",
+  "notice": "With Strategy the leaderboard never changes: the order is an object you pass in, and a new order is one new class. With a switch, every new order edits the leaderboard.",
+  "controls": {
+    "order": {
+      "label": "Rank players by",
+      "options": {
+        "score": "score",
+        "time": "best time",
+        "name": "name"
+      }
+    },
+    "useStrategy": {
+      "label": "Pass the order as an object"
+    }
+  },
+  "steps": {
+    "players": {
+      "short": "Players",
+      "title": "Four players, in sign-up order",
+      "body": "Each player has a score and a best time. The leaderboard has to show them ranked.",
+      "changed": "Players: 4"
+    },
+    "pick": {
+      "short": "Pick",
+      "title": "Rank them by {{order}}",
+      "body": "The game asks the leaderboard for the players ranked by {{order}}. Watch what the leaderboard needs to know to do it.",
+      "changed": "Order asked for: {{order}}"
+    },
+    "sort": {
+      "short": "Sort",
+      "title": "The comparer decides the order",
+      "body": "Ranked copies the list and calls Sort with the comparer it was given. Sort asks the comparer which of two players comes first, again and again.",
+      "changed": "Rule used: the comparer passed in"
+    },
+    "ranked": {
+      "short": "Ranked",
+      "title": "Ranked by {{order}}",
+      "body": "The players move into their places. The chips show each rank.",
+      "changed": "Leaderboard: sorted"
+    },
+    "swap": {
+      "short": "Swap",
+      "title": "Same board, another rule",
+      "body": "Pass a different comparer and the same Ranked method sorts by {{other}}. The choice happens at run time, not in the leaderboard's code.",
+      "changed": "Order: {{other}}, no code changed"
+    },
+    "add": {
+      "short": "Add",
+      "title": "A new order is one new class",
+      "body": "Ranking by level would be one more class that implements IComparer<Player>. The leaderboard and the other comparers stay as they are.",
+      "changed": "Ways to rank: 4 · edits to Leaderboard: 0"
+    },
+    "why": {
+      "short": "Why",
+      "title": "Make the algorithm a part you plug in",
+      "body": "Strategy puts each version of an algorithm in its own class behind one interface, so the code that uses it can switch versions without changing.",
+      "changed": "Leaderboard knows: IComparer<Player>"
+    },
+    "switch": {
+      "short": "Switch",
+      "title": "Every rule lives in one switch",
+      "body": "Ranked takes a string and picks a sorting rule from a switch. All the rules are written inside the leaderboard.",
+      "changed": "Rules inside Leaderboard: 3"
+    },
+    "addHard": {
+      "short": "Add",
+      "title": "A new order means editing the board",
+      "body": "Ranking by level means opening Leaderboard and adding a case. Every new rule grows the same method, and a typo in the string only fails when it runs.",
+      "changed": "Edits to Leaderboard: 1"
+    },
+    "whyHard": {
+      "short": "Why",
+      "title": "The class does two jobs",
+      "body": "The leaderboard both keeps players and knows every way to rank them. Moving each rule into its own class is what Strategy does.",
+      "changed": "Rules inside Leaderboard: all of them"
+    }
+  },
+  "deeper": {
+    "book": {
+      "title": "Behaviour you can swap",
+      "body": "Head First Design Patterns (chapter 1) opens the whole book with Strategy: it sets behaviour while the program runs, and argues that having a part (HAS-A) can be better than being a subclass (IS-A)."
+    },
+    "a": {
+      "title": "You already use it in .NET",
+      "body": "List<T>.Sort can take an IComparer<T>: an object that only knows how to compare two items. That object is a strategy, and Sort is the code that uses it."
+    },
+    "b": {
+      "title": "A delegate can be a strategy too",
+      "body": "For one small rule, a lambda such as (a, b) => a.Time.CompareTo(b.Time) does the same job as a class. Use a class when the rule has a name, settings or tests of its own."
+    }
+  },
+  "quiz": {
+    "q": "You need a fourth way to rank players. With Strategy, what changes?",
+    "a": "The Leaderboard class gets a new case",
+    "b": "You add one class that implements IComparer<Player>",
+    "c": "Every comparer gets a new method",
+    "answer": "b",
+    "why": "Each ranking rule is its own class behind one interface, so a new rule is a new class and nothing else is edited."
+  }
+}

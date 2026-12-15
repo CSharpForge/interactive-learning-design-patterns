@@ -34,7 +34,15 @@ hold up, or break.
 13. Flyweight
 14. Proxy
 
-Behavioural patterns (lessons 15-25) follow in a later release.
+**4. Choosing behaviour**
+
+15. Strategy
+16. Template Method
+17. State
+18. Command
+19. Iterator
+
+Lessons 20-25 (Observer, Chain of Responsibility, Mediator, Memento, Visitor, Interpreter) follow in the next release.
 
 ![Course overview](docs/screenshot-overview.png)
 
@@ -43,7 +51,8 @@ Behavioural patterns (lessons 15-25) follow in a later release.
 Every lesson is based on chapters of *Design Patterns: Elements of Reusable Object-Oriented
 Software* (Gamma, Helm, Johnson, Vlissides) and *Head First Design Patterns* (Freeman, Robson,
 2nd edition), described in our own words, plus at most one official web page to check it
-(see `src/lessons/sources.ts`). Facade and Flyweight cite Head First only.
+(see `src/lessons/sources.ts`). Facade, Flyweight and the behavioural patterns other than Chain of Responsibility cite Head First only:
+no source we could check shows their chapter in *Design Patterns*.
 
 ## Stack
 

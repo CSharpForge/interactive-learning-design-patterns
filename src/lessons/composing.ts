@@ -1,5 +1,5 @@
 import type { Chip, FleetServer, Lesson, Params, SeqActor, SeqMessage, Status, Step } from '../story/types'
-import { actor, block, chip, code, dropLines, fleet, lineNos, m, sequence, stack, tree } from './helpers'
+import { actor, block, chip, classBlock, code, dropLines, fleet, lineNos, m, sequence, stack, tree } from './helpers'
 import adapterSrc from './code/adapter.cs?raw'
 import adapterDirectSrc from './code/adapter-direct.cs?raw'
 import bridgeSrc from './code/bridge.cs?raw'
@@ -308,16 +308,6 @@ const SUBSYSTEMS = [
   { id: 'mailer', call: 'mail.Confirm(o.Email);', label: 'Confirm()' },
 ]
 const SCREENS = ['WebCheckout', 'MobileCheckout', 'PhoneOrders']
-
-/** Line numbers of a top-level class block (from its declaration to its closing brace) plus the blank line before it. */
-function classBlock(source: string, header: string): number[] {
-  const lines = source.split('\n')
-  const start = lines.findIndex((l) => l.startsWith(header))
-  if (start < 0) return []
-  const end = lines.findIndex((l, i) => i > start && l === '}')
-  const from = start > 0 && lines[start - 1] === '' ? start - 1 : start
-  return Array.from({ length: end - from + 1 }, (_, i) => from + i + 1)
-}
 
 function facadeCode(p: Params): string {
   const n = Number(p.screens)

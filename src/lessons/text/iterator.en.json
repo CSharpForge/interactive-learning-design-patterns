@@ -1,0 +1,102 @@
+{
+  "title": "Iterator",
+  "body": "A playlist might be stored in an array, a linked list or a tree of folders. Let each playlist hand out its songs one at a time, or teach the player a different loop for each.",
+  "notice": "With an iterator the player has one foreach loop for every kind of playlist. The marker moves song by song, and the player never sees how they are stored.",
+  "controls": {
+    "storage": {
+      "label": "Songs are stored in",
+      "options": {
+        "array": "an array",
+        "linked": "a linked list",
+        "folders": "folders"
+      }
+    },
+    "useIterator": {
+      "label": "Playlists give out their songs"
+    }
+  },
+  "steps": {
+    "start": {
+      "short": "Start",
+      "title": "Play everything",
+      "body": "The player must play five songs stored in {{storage}}.",
+      "changed": "Songs: 5"
+    },
+    "ask": {
+      "short": "Ask",
+      "title": "The player asks for an enumerator",
+      "body": "foreach calls GetEnumerator on {{cls}}. The player only knows it has an IEnumerable<string>.",
+      "changed": "Player knows: IEnumerable<string>"
+    },
+    "first": {
+      "short": "First",
+      "title": "The first song comes out",
+      "body": "The loop asks for the next item. The playlist runs until its first yield return and hands over song 1.",
+      "changed": "Songs played: 1"
+    },
+    "next": {
+      "short": "Next",
+      "title": "It picks up where it stopped",
+      "body": "On the next request, the playlist carries on from where it paused and hands over song 2. The chips show where each song sits in {{storage}}.",
+      "changed": "Songs played: 2"
+    },
+    "rest": {
+      "short": "Rest",
+      "title": "All five songs played",
+      "body": "Song by song, the loop reaches the end of the playlist.",
+      "changed": "Songs played: 5"
+    },
+    "swap": {
+      "short": "Swap",
+      "title": "Any playlist, the same loop",
+      "body": "PlayAll does not change for an array, a linked list or folders. Each playlist class knows how to walk itself.",
+      "changed": "Loops the player knows: 1"
+    },
+    "why": {
+      "short": "Why",
+      "title": "Walk a collection without seeing inside",
+      "body": "An iterator gives a way to visit each item of a collection in turn without showing how the collection is built.",
+      "changed": "Player knows: foreach"
+    },
+    "loop": {
+      "short": "Loop",
+      "title": "The player walks {{storage}} itself",
+      "body": "{{play}} is written for this one storage: it knows the indexes, links or folders.",
+      "changed": "Songs played: 1"
+    },
+    "other": {
+      "short": "Other",
+      "title": "Each storage needs its own loop",
+      "body": "An array, a linked list and folders each need a different Play method in the player. Change how songs are stored and the player changes too.",
+      "changed": "Loops the player knows: 3"
+    },
+    "whyHard": {
+      "short": "Why",
+      "title": "The player knows too much",
+      "body": "Code that walks a collection by hand depends on how it is stored. Letting the collection hand out its items is what Iterator does.",
+      "changed": "Player knows: every storage"
+    }
+  },
+  "deeper": {
+    "book": {
+      "title": "Well-managed collections",
+      "body": "Head First Design Patterns covers Iterator in chapter 9 (\"Well-Managed Collections\"), together with Composite, about walking collections without depending on how they are stored."
+    },
+    "a": {
+      "title": "C# writes the iterator for you",
+      "body": "Microsoft Learn's page on iterators explains that yield return hands over one item at a time and the method keeps its place between requests, and that callers can use foreach without knowing how the items are produced."
+    },
+    "b": {
+      "title": "Nothing runs until you ask",
+      "body": "Calling an iterator method does not run its body. Work starts when foreach asks for the first item, so a loop that stops early never touches the rest."
+    }
+  },
+  "quiz": {
+    "q": "The playlist moves from an array to folders. With iterators, what changes in the player?",
+    "a": "Nothing: it still loops with foreach",
+    "b": "Its loop must learn about folders",
+    "c": "It needs a new Play method",
+    "answer": "a",
+    "why": "The playlist class gives out its songs through IEnumerable<string>, so the player's foreach works for any storage."
+  }
+}

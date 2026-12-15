@@ -1,0 +1,120 @@
+{
+  "title": "State",
+  "body": "An order goes from pending to paid to shipped. Let each state be its own object that knows what is allowed, or keep one status string and if-checks in every method.",
+  "notice": "With State, each state answers for itself, so a shipped order simply cannot be cancelled. With a status string, one forgotten check lets a wrong move through.",
+  "controls": {
+    "cancelAt": {
+      "label": "The customer cancels when the order is",
+      "options": {
+        "pending": "pending",
+        "paid": "paid",
+        "shipped": "shipped"
+      }
+    },
+    "useState": {
+      "label": "One class per state"
+    }
+  },
+  "steps": {
+    "states": {
+      "short": "Start",
+      "title": "Order #1042 is pending",
+      "body": "A new order waits for payment. What the order may do next depends on where it is now.",
+      "changed": "State: pending"
+    },
+    "pay": {
+      "short": "Pay",
+      "title": "The customer pays",
+      "body": "Pay moves the order from pending to paid.",
+      "changed": "State: paid"
+    },
+    "ship": {
+      "short": "Ship",
+      "title": "The warehouse ships it",
+      "body": "Ship moves the order from paid to shipped. The parcel is on its way.",
+      "changed": "State: shipped"
+    },
+    "cancelPending": {
+      "short": "Cancel",
+      "title": "Cancelled before payment",
+      "body": "Nothing was paid, so the order is simply cancelled.",
+      "changed": "State: cancelled"
+    },
+    "cancelPaid": {
+      "short": "Cancel",
+      "title": "Cancelled, money refunded",
+      "body": "The order was paid, so cancelling also refunds the customer.",
+      "changed": "Refunds: 1 · state: cancelled"
+    },
+    "cancelRefused": {
+      "short": "Cancel",
+      "title": "Refused: it has already shipped",
+      "body": "The Shipped state does not allow Cancel and says why. The customer is asked to start a return instead.",
+      "changed": "Wrong moves let through: 0"
+    },
+    "cancelBad": {
+      "short": "Cancel",
+      "title": "A shipped order was cancelled",
+      "body": "Cancel only checks for \"paid\". A shipped order slips past: it is marked cancelled, with no refund, while the parcel is still on its way.",
+      "changed": "Wrong moves let through: 1"
+    },
+    "rules": {
+      "short": "Rules",
+      "title": "Each state holds its own rules",
+      "body": "The class for the {{stage}} state says what Pay, Ship and Cancel do from there. Order just hands each call to its current state.",
+      "changed": "Status if-checks: 0"
+    },
+    "add": {
+      "short": "Add",
+      "title": "A new state is one new class",
+      "body": "To support returns, add a Returned class and let Shipped move to it. The other states do not change.",
+      "changed": "Classes edited: Shipped only"
+    },
+    "why": {
+      "short": "Why",
+      "title": "Behaviour follows the state",
+      "body": "The State pattern turns each state into an object, so an object's behaviour changes when its state changes, without if-checks on a status.",
+      "changed": "Order knows: IOrderState"
+    },
+    "rulesHard": {
+      "short": "Rules",
+      "title": "The rules are spread over every method",
+      "body": "Pay, Ship and Cancel each check the status string. To know what a shipped order may do, you must read all three.",
+      "changed": "Status if-checks: 3"
+    },
+    "addHard": {
+      "short": "Add",
+      "title": "A new state touches every method",
+      "body": "Adding \"returned\" means revisiting every if-check in every method, and it is easy to miss one, as Cancel shows.",
+      "changed": "Methods to review: 3"
+    },
+    "whyHard": {
+      "short": "Why",
+      "title": "A string cannot say what is allowed",
+      "body": "A status string only names the state. Giving each state a class that decides what is allowed is what the State pattern does.",
+      "changed": "Rules live in: every method"
+    }
+  },
+  "deeper": {
+    "book": {
+      "title": "The state of things",
+      "body": "Head First Design Patterns gives State its own chapter (chapter 10, \"The State of Things\"), about objects whose behaviour depends on the state they are in."
+    },
+    "a": {
+      "title": "State or Strategy?",
+      "body": "The code looks alike: an object hands work to another object behind an interface. With Strategy the caller picks the object. With State the states pick the next state themselves, as Pay returning a Paid object does here."
+    },
+    "b": {
+      "title": "Draw it first",
+      "body": "A state diagram, with a box per state and an arrow per allowed move, is the best test of the design: every arrow is a method that returns a new state, and every missing arrow is a method that refuses."
+    }
+  },
+  "quiz": {
+    "q": "In the State version, who decides that a shipped order cannot be cancelled?",
+    "a": "The Order class, with an if-check",
+    "b": "The Shipped class, in its Cancel method",
+    "c": "The customer's screen",
+    "answer": "b",
+    "why": "Order passes Cancel to its current state. The Shipped class refuses it, so no if-check on a status is needed."
+  }
+}

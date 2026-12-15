@@ -17,11 +17,11 @@ function combos(l: Lesson): Params[] {
 const has = (key: string) => i18n.exists(key, { lng: 'en' })
 
 describe('lesson registry', () => {
-  it('has unique ids, sequential numbers and 14 lessons in 3 chapters', () => {
+  it('has unique ids, sequential numbers and 19 lessons in 4 chapters', () => {
     expect(new Set(lessons.map((l) => l.id)).size).toBe(lessons.length)
     expect(lessons.map((l) => l.number)).toEqual(lessons.map((_, i) => i + 1))
-    expect(lessons).toHaveLength(14)
-    expect(chapters).toHaveLength(3)
+    expect(lessons).toHaveLength(19)
+    expect(chapters).toHaveLength(4)
   })
 
   it('has English text for every chapter and lesson header', () => {
@@ -240,5 +240,45 @@ describe('what the lessons teach', () => {
     expect(last(story('proxy', { kind: 'access' }), 'refused')).toBe(1)
     expect(last(story('proxy', { kind: 'lazy' }), 'storeCalls')).toBe(2)
     for (const kind of ['cache', 'access', 'lazy']) expect(code('proxy', { kind })).toMatch(/Reports\(.*\) : IReports/)
+  })
+
+  it('a strategy ranks players by the comparer passed in, and a new order never edits the board', () => {
+    const order = (id: string, o: string) => story(id, { order: o, useStrategy: true }).find((x) => x.key === 'ranked')!.scene
+    expect(order('strategy', 'score')).toMatchObject({ kind: 'fleet', servers: [{ id: 'cy' }, { id: 'ana' }, { id: 'dee' }, { id: 'ben' }] })
+    expect(order('strategy', 'time')).toMatchObject({ kind: 'fleet', servers: [{ id: 'ben' }, { id: 'dee' }, { id: 'ana' }, { id: 'cy' }] })
+    expect(peak(story('strategy', { order: 'name', useStrategy: true }), 'boardEdits')).toBe(0)
+    expect(peak(story('strategy', { order: 'name', useStrategy: false }), 'boardEdits')).toBe(1)
+    expect(code('strategy', { order: 'time', useStrategy: true })).toContain('board.Ranked(new ByTime())')
+  })
+
+  it('the template never saves a bad row; a copied JSON importer that skipped validation does', () => {
+    for (const format of ['csv', 'json']) expect(last(story('template-method', { format, useTemplate: true }), 'badSaved')).toBe(0)
+    expect(last(story('template-method', { format: 'csv', useTemplate: false }), 'badSaved')).toBe(0)
+    expect(last(story('template-method', { format: 'json', useTemplate: false }), 'badSaved')).toBe(1)
+    expect(last(story('template-method', { format: 'json', useTemplate: true }), 'formatSteps')).toBe(1)
+  })
+
+  it('state classes refuse to cancel a shipped order; a status string lets it through', () => {
+    expect(peak(story('state', { cancelAt: 'shipped', useState: true }), 'badMoves')).toBe(0)
+    expect(peak(story('state', { cancelAt: 'shipped', useState: false }), 'badMoves')).toBe(1)
+    for (const useState of [true, false]) expect(peak(story('state', { cancelAt: 'paid', useState }), 'refunds')).toBe(1)
+    expect(peak(story('state', { cancelAt: 'pending', useState: true }), 'refunds')).toBe(0)
+  })
+
+  it('commands undo as many steps as asked; direct calls keep no history', () => {
+    for (const undos of [0, 1, 2, 3]) {
+      const s = story('command', { undos, useCommand: true })
+      expect(last(s, 'undone')).toBe(undos)
+      expect(last(s, 'history')).toBe(3 - undos)
+    }
+    expect(peak(story('command', { undos: 2, useCommand: false }), 'history')).toBe(0)
+  })
+
+  it('one foreach plays every playlist; walking storage by hand needs three loops', () => {
+    for (const storage of ['array', 'linked', 'folders']) {
+      expect(last(story('iterator', { storage, useIterator: true }), 'visited')).toBe(5)
+      expect(last(story('iterator', { storage, useIterator: true }), 'playerLoops')).toBe(1)
+      expect(last(story('iterator', { storage, useIterator: false }), 'playerLoops')).toBe(3)
+    }
   })
 })

@@ -103,7 +103,19 @@
     "fileLoads": "File loads",
     "storeCalls": "Calls to the store",
     "waitMs": "Wait",
-    "refused": "Refused"
+    "refused": "Refused",
+    "orders": "Ways to rank",
+    "boardEdits": "Edits to Leaderboard",
+    "saved": "Rows saved",
+    "badSaved": "Bad rows saved",
+    "formatSteps": "Steps each format writes",
+    "badMoves": "Wrong moves let through",
+    "refunds": "Refunds",
+    "statusChecks": "Status if-checks",
+    "history": "Commands in history",
+    "undone": "Undone",
+    "visited": "Songs played",
+    "playerLoops": "Loops the player knows"
   },
   "units": {
     "none": "—",
@@ -195,7 +207,29 @@
     "treeN": "Tree",
     "dashboard": "Dashboard",
     "proxy": "Proxy",
-    "store": "Report store"
+    "store": "Report store",
+    "board": "Leaderboard",
+    "ana": "Ana",
+    "ben": "Ben",
+    "cy": "Cy",
+    "dee": "Dee",
+    "rText": "Text in",
+    "parse": "Parse",
+    "validate": "Validate",
+    "save": "Save",
+    "sPending": "Pending",
+    "sPaid": "Paid",
+    "sShipped": "Shipped",
+    "sCancelled": "Cancelled",
+    "h3": "MakeUpper",
+    "h2": "TypeText",
+    "h1": "TypeText",
+    "docText": "Document",
+    "song1": "Song 1",
+    "song2": "Song 2",
+    "song3": "Song 3",
+    "song4": "Song 4",
+    "song5": "Song 5"
   },
   "chips": {
     "code": "{{s}}",
@@ -220,7 +254,9 @@
     "screens": "screens: {{n}}",
     "mb": "about {{n}} MB",
     "kinds": "kinds: {{n}}",
-    "changed": "data changed"
+    "changed": "data changed",
+    "rank": "#{{n}}",
+    "rankValue": "#{{n}} · {{v}}"
   },
   "chapters": {
     "why": {
@@ -234,6 +270,10 @@
     "composing": {
       "title": "Composing objects",
       "blurb": "Seven ways to fit objects together: translate, separate, nest, wrap, simplify, share and stand in."
+    },
+    "choosing": {
+      "title": "Choosing behaviour",
+      "blurb": "Five ways to keep behaviour swappable: pick an algorithm, fix the steps, switch by state, record actions, walk any collection."
     }
   },
   "deeper": {
