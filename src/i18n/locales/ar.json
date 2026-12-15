@@ -115,7 +115,22 @@
     "history": "أوامر في السجل",
     "undone": "تراجعات",
     "visited": "أغانٍ شُغّلت",
-    "playerLoops": "حلقات يعرفها المشغّل"
+    "playerLoops": "حلقات يعرفها المشغّل",
+    "notified": "الإشعارات المُرسلة",
+    "matchEdits": "تعديلات على Match",
+    "handlers": "المعالجات التي وصلها",
+    "httpStatus": "حالة HTTP",
+    "copiedChecks": "فحوص منسوخة",
+    "widgetLinks": "روابط بين العناصر",
+    "updated": "عناصر حُدّثت",
+    "snapshots": "حفظات محفوظة",
+    "wrongFields": "حقول استُعيدت خطأً",
+    "publicSetters": "دوال ضبط عامة في Hero",
+    "nodesVisited": "عُقد زيرت",
+    "classesEdited": "أصناف عُقد معدَّلة",
+    "conditions": "شروط فُحصت",
+    "price": "السعر",
+    "deploys": "نشرات لتغيير قاعدة"
   },
   "units": {
     "none": "—",
@@ -229,7 +244,36 @@
     "song2": "أغنية 2",
     "song3": "أغنية 3",
     "song4": "أغنية 4",
-    "song5": "أغنية 5"
+    "song5": "أغنية 5",
+    "match": "Match",
+    "scoreboard": "Scoreboard",
+    "phoneApp": "PhoneApp",
+    "commentary": "Commentary",
+    "stats": "Stats",
+    "req": "الطلب",
+    "signedIn": "مسجّل الدخول؟",
+    "rateLimit": "حدّ المعدّل",
+    "cacheH": "الذاكرة المؤقتة",
+    "reportH": "التقرير",
+    "form": "CheckoutForm",
+    "country": "CountryBox",
+    "shippingList": "ShippingList",
+    "coupon": "CouponBox",
+    "totalLabel": "TotalLabel",
+    "save1": "حفظ 1",
+    "save2": "حفظ 2",
+    "save3": "حفظ 3",
+    "hero": "البطل",
+    "docRoot": "Document",
+    "heading": "Heading",
+    "para1": "Paragraph",
+    "image": "Image",
+    "para2": "Paragraph",
+    "iOr": "Or",
+    "iAnd": "And",
+    "iTotal": "TotalOver",
+    "iMember": "IsMember",
+    "iItems": "ItemsOver"
   },
   "chips": {
     "code": "⁦{{s}}⁩",
@@ -256,7 +300,12 @@
     "kinds": "الأنواع: {{n}}",
     "changed": "تغيّرت البيانات",
     "rank": "⁦#{{n}}⁩",
-    "rankValue": "⁦#{{n}} · {{v}}⁩"
+    "rankValue": "⁦#{{n}} · {{v}}⁩",
+    "links": "روابط: {{n}}",
+    "hero": "صحة {{hp}} · ذهب {{gold}}",
+    "hp": "صحة {{hp}}",
+    "words": "كلمات: {{n}}",
+    "tags": "وسوم: {{n}}"
   },
   "chapters": {
     "why": {
@@ -274,6 +323,10 @@
     "choosing": {
       "title": "اختيار السلوك",
       "blurb": "خمس طرق لإبقاء السلوك قابلًا للتبديل: اختر خوارزمية، وثبّت الخطوات، وبدّل حسب الحالة، وسجّل الأفعال، وامشِ على أي مجموعة."
+    },
+    "together": {
+      "title": "كائنات تعمل معًا",
+      "blurb": "ست طرق لتعاون الكائنات: الإشعار، والتمرير، والتواصل عبر وسيط، والحفظ والاستعادة، وإضافة العمليات، وقراءة القواعد."
     }
   },
   "deeper": {

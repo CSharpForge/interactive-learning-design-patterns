@@ -1,0 +1,103 @@
+{
+  "title": "Memento",
+  "body": "A game saves the hero so a lost fight can be undone. Let the hero hand out sealed snapshots of itself, or let the save code copy the hero's fields one by one.",
+  "notice": "A snapshot holds the whole state, and only the hero can open it. When the save code copies fields itself, the hero has to make them public, and a field added later is easily forgotten.",
+  "controls": {
+    "saves": {
+      "label": "Saves taken"
+    },
+    "useMemento": {
+      "label": "The hero makes its own snapshots"
+    }
+  },
+  "steps": {
+    "play": {
+      "short": "Play",
+      "title": "The hero sets out",
+      "body": "The hero walks a little and picks up 20 gold.",
+      "changed": "Hero: full health, 20 gold"
+    },
+    "save": {
+      "short": "Save",
+      "title": "Save {{n}}: a sealed snapshot",
+      "body": "The hero packs its own state into a snapshot: {{hp}} health, {{gold}} gold and its position. The save slots keep it without looking inside.",
+      "changed": "Saves kept: {{n}}"
+    },
+    "saveDirect": {
+      "short": "Save",
+      "title": "Save {{n}}: copy the fields",
+      "body": "The save code reads the hero's health and position and stores them. SaveData was written before gold existed, so gold is not copied.",
+      "changed": "Saves kept: {{n}} (no gold in them)"
+    },
+    "loot": {
+      "short": "Loot",
+      "title": "More gold, after the save",
+      "body": "The hero finds {{loot}} more gold. Gold is now {{gold}}, but the last save does not have it.",
+      "changed": "Gold: {{gold}}"
+    },
+    "hit": {
+      "short": "Hit",
+      "title": "A trap: health drops to 0",
+      "body": "The hero falls into a trap and loses all health. Time to load the last save.",
+      "changed": "Health: 0"
+    },
+    "restore": {
+      "short": "Restore",
+      "title": "Back exactly as it was",
+      "body": "The hero opens its latest snapshot and takes back every field: {{hp}} health and {{gold}} gold. The gold found after the save is gone, as it should be.",
+      "changed": "Fields restored wrong: 0"
+    },
+    "restoreBad": {
+      "short": "Load",
+      "title": "Health is back, the gold is not",
+      "body": "Loading sets health and position, but gold stays at {{gold}} instead of {{was}}. Players can now save, loot, die and load to pile up free gold.",
+      "changed": "Fields restored wrong: 1"
+    },
+    "sealed": {
+      "short": "Sealed",
+      "title": "Only the hero can open a snapshot",
+      "body": "Snapshot is a private record inside Hero. The save slots only see ISave, so they can keep it and give it back, but never read or change it.",
+      "changed": "Public setters on Hero: 0"
+    },
+    "why": {
+      "short": "Why",
+      "title": "Save state without opening the object",
+      "body": "Memento lets an object hand out a snapshot of its state and later restore from it, without showing its fields to the code that stores the snapshots.",
+      "changed": "Saves know: nothing inside"
+    },
+    "openHard": {
+      "short": "Open",
+      "title": "The hero had to open up",
+      "body": "To be copied from outside, Hero made health, gold and position public with setters. Now any code can set the hero's gold to a million.",
+      "changed": "Public setters on Hero: 3"
+    },
+    "whyHard": {
+      "short": "Why",
+      "title": "Someone else decides what to save",
+      "body": "SaveData has to list the hero's fields, so every new field must be added in two places. Letting the hero save itself is what Memento does.",
+      "changed": "Fields listed twice: all of them"
+    }
+  },
+  "deeper": {
+    "book": {
+      "title": "A pattern from the leftovers",
+      "body": "Head First Design Patterns covers Memento briefly in Appendix A, Leftover Patterns, alongside the other patterns it does not give a full chapter."
+    },
+    "a": {
+      "title": "The three roles",
+      "body": "The originator (Hero) makes and reads snapshots. The memento (Snapshot) holds the state. The caretaker (SaveSlots) keeps mementos but never looks inside. In C#, a private nested type keeps that promise for you."
+    },
+    "b": {
+      "title": "Snapshots cost memory",
+      "body": "Each memento is a copy of the state. For big objects or frequent saves, store only what changed, or keep a limited number of saves."
+    }
+  },
+  "quiz": {
+    "q": "Why can the save slots not change the hero's gold in the memento version?",
+    "a": "Gold is not saved",
+    "b": "They only see ISave; the Snapshot type is private to Hero",
+    "c": "The stack is read-only",
+    "answer": "b",
+    "why": "The snapshot's fields are only visible inside Hero, so the code that stores saves can keep them but not open them."
+  }
+}

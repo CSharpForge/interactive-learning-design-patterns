@@ -7,7 +7,7 @@ one topic, short visual lessons, original content). Only app-specific notes live
 - Accent color: red (`--accent` in `src/styles/tokens.css`, light + dark values). Keep it apart from the
   "failing" red (`--bad`) in scenes: failures should still read as warnings.
 - Languages: English (source) and Arabic (RTL). The Arabic should be reviewed by a native speaker.
-- All 25 lessons are numbered up front and ship in three waves (numbers never change: progress is saved by number):
+- All 25 lessons are numbered up front and shipped in three waves, all live since 2026-12-15 (numbers never change: progress is saved by number):
   1. Why patterns (1-2): program to an interface (notifier select + interface toggle), composition over inheritance
      (approach select + features slider).
   2. Creating objects (3-7): Factory Method (format), Abstract Factory (kit + kit toggle), Builder (3 toggles),
@@ -16,7 +16,9 @@ one topic, short visual lessons, original content). Only app-specific notes live
      Facade, Flyweight, Proxy. Facade and Flyweight cite Head First only (their GoF chapter could not be verified).
   4. Choosing behaviour (15-19, wave 3a): Strategy (IComparer leaderboard), Template Method (importers), State (order
      lifecycle), Command (editor undo, stack scene), Iterator (playlists, yield return).
-  5. Objects working together (20-25, wave 3b): Observer, Chain of Responsibility, Mediator, Memento, Visitor, Interpreter.
+  5. Objects working together (20-25, wave 3b): Observer (C# event, live score), Chain of Responsibility (request
+     handlers, like ASP.NET Core middleware), Mediator (checkout form), Memento (game saves, stack scene), Visitor (document
+     tree), Interpreter (discount rule parsed into a tree).
   Behavioural lessons cite Head First only, except Chain of Responsibility (GoF ch. 5 is confirmed by its free excerpt):
   no reachable source lists which chapter holds the other behavioural patterns.
 - Code panel: every lesson has `code: { lang: 'C#', source(params) }` (snippets in `src/lessons/code/*.cs`, imported

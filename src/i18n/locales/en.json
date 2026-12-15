@@ -115,7 +115,22 @@
     "history": "Commands in history",
     "undone": "Undone",
     "visited": "Songs played",
-    "playerLoops": "Loops the player knows"
+    "playerLoops": "Loops the player knows",
+    "notified": "Notifications sent",
+    "matchEdits": "Edits to Match",
+    "handlers": "Handlers reached",
+    "httpStatus": "HTTP status",
+    "copiedChecks": "Checks copied",
+    "widgetLinks": "Links between widgets",
+    "updated": "Widgets updated",
+    "snapshots": "Saves kept",
+    "wrongFields": "Fields restored wrong",
+    "publicSetters": "Public setters on Hero",
+    "nodesVisited": "Nodes visited",
+    "classesEdited": "Node classes edited",
+    "conditions": "Conditions checked",
+    "price": "Price",
+    "deploys": "Deploys for a rule change"
   },
   "units": {
     "none": "—",
@@ -229,7 +244,36 @@
     "song2": "Song 2",
     "song3": "Song 3",
     "song4": "Song 4",
-    "song5": "Song 5"
+    "song5": "Song 5",
+    "match": "Match",
+    "scoreboard": "Scoreboard",
+    "phoneApp": "PhoneApp",
+    "commentary": "Commentary",
+    "stats": "Stats",
+    "req": "Request",
+    "signedIn": "Signed in?",
+    "rateLimit": "Rate limit",
+    "cacheH": "Cache",
+    "reportH": "Report",
+    "form": "CheckoutForm",
+    "country": "CountryBox",
+    "shippingList": "ShippingList",
+    "coupon": "CouponBox",
+    "totalLabel": "TotalLabel",
+    "save1": "Save 1",
+    "save2": "Save 2",
+    "save3": "Save 3",
+    "hero": "Hero",
+    "docRoot": "Document",
+    "heading": "Heading",
+    "para1": "Paragraph",
+    "image": "Image",
+    "para2": "Paragraph",
+    "iOr": "Or",
+    "iAnd": "And",
+    "iTotal": "TotalOver",
+    "iMember": "IsMember",
+    "iItems": "ItemsOver"
   },
   "chips": {
     "code": "{{s}}",
@@ -256,7 +300,12 @@
     "kinds": "kinds: {{n}}",
     "changed": "data changed",
     "rank": "#{{n}}",
-    "rankValue": "#{{n}} · {{v}}"
+    "rankValue": "#{{n}} · {{v}}",
+    "links": "{{n}} links",
+    "hero": "HP {{hp}} · {{gold}} g",
+    "hp": "HP {{hp}}",
+    "words": "{{n}} words",
+    "tags": "{{n}} tags"
   },
   "chapters": {
     "why": {
@@ -274,6 +323,10 @@
     "choosing": {
       "title": "Choosing behaviour",
       "blurb": "Five ways to keep behaviour swappable: pick an algorithm, fix the steps, switch by state, record actions, walk any collection."
+    },
+    "together": {
+      "title": "Objects working together",
+      "blurb": "Six ways for objects to cooperate: notify, pass along, talk through a hub, save and restore, add operations, and read rules."
     }
   },
   "deeper": {

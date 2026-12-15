@@ -57,6 +57,13 @@ export const READING: Record<string, Reading[]> = {
   'state': [{ book: 'hf', chapter: 10 }],
   'command': [{ book: 'hf', chapter: 6 }],
   'iterator': [{ book: 'hf', chapter: 9 }],
+  'observer': [{ book: 'hf', chapter: 2 }],
+  // The publisher's free excerpt of this pattern from the book.
+  'chain': [{ book: 'gof', chapter: 5, url: "https://www.informit.com/articles/article.aspx?p=1398601" }, { book: 'hf', chapter: 'A' }],
+  'mediator': [{ book: 'hf', chapter: 'A' }],
+  'memento': [{ book: 'hf', chapter: 'A' }],
+  'visitor': [{ book: 'hf', chapter: 'A' }],
+  'interpreter': [{ book: 'hf', chapter: 'A' }],
 }
 
 /** Lessons no book on the list covers, and why; they rest on their official page instead. */
@@ -70,4 +77,6 @@ export const SOURCES: Record<string, Source[]> = {
   'decorator': [{ label: "Microsoft Learn: Compose streams", url: "https://learn.microsoft.com/dotnet/standard/io/composing-streams" }],
   'strategy': [{ label: "Microsoft Learn: IComparer<T> interface", url: "https://learn.microsoft.com/dotnet/api/system.collections.generic.icomparer-1" }],
   'iterator': [{ label: "Microsoft Learn: Iterators", url: "https://learn.microsoft.com/dotnet/csharp/iterators" }],
+  'observer': [{ label: "Microsoft Learn: Handle and raise events", url: "https://learn.microsoft.com/dotnet/standard/events/" }],
+  'chain': [{ label: "Microsoft Learn: ASP.NET Core middleware", url: "https://learn.microsoft.com/aspnet/core/fundamentals/middleware/" }],
 }

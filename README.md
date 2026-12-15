@@ -42,7 +42,14 @@ hold up, or break.
 18. Command
 19. Iterator
 
-Lessons 20-25 (Observer, Chain of Responsibility, Mediator, Memento, Visitor, Interpreter) follow in the next release.
+**5. Objects working together**
+
+20. Observer
+21. Chain of Responsibility
+22. Mediator
+23. Memento
+24. Visitor
+25. Interpreter
 
 ![Course overview](docs/screenshot-overview.png)
 

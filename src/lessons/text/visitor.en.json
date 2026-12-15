@@ -1,0 +1,113 @@
+{
+  "title": "Visitor",
+  "body": "A document is a list of headings, paragraphs and images, and the editor keeps needing new operations on it: count words, export HTML. Put each operation in a visitor that walks the nodes, or add a method to every node class.",
+  "notice": "With a visitor, a new operation is one new class, and the node classes stay closed. Without it, every operation is a method in every node class. The trade-off: adding a new kind of node now means updating every visitor.",
+  "controls": {
+    "operation": {
+      "label": "Run the operation",
+      "options": {
+        "words": "count words",
+        "html": "export HTML"
+      }
+    },
+    "useVisitor": {
+      "label": "Operations are visitors"
+    }
+  },
+  "steps": {
+    "tree": {
+      "short": "Document",
+      "title": "A document of four nodes",
+      "body": "A heading, two paragraphs and an image. The operation must treat each kind differently.",
+      "changed": "Nodes: 4"
+    },
+    "start": {
+      "short": "Start",
+      "title": "Send a {{op}} visitor",
+      "body": "The editor creates a {{op}} and hands it to the document, which passes it to each node in turn.",
+      "changed": "Visitor: {{op}}"
+    },
+    "first": {
+      "short": "First",
+      "title": "The heading accepts it",
+      "body": "Heading.Accept calls visitor.Visit(this). Because this is a Heading, C# picks the visitor's Visit(Heading) method.",
+      "changed": "Nodes visited: 1"
+    },
+    "rest": {
+      "short": "Rest",
+      "title": "Every node gets its own Visit",
+      "body": "Paragraphs and the image do the same, and each lands in the Visit method written for its type.",
+      "changed": "Nodes visited: 4"
+    },
+    "resultWords": {
+      "short": "Result",
+      "title": "{{words}} words",
+      "body": "The image adds nothing; the heading and paragraphs add their words.",
+      "changed": "Words: {{words}}"
+    },
+    "resultHtml": {
+      "short": "Result",
+      "title": "The HTML is ready",
+      "body": "Each node became one tag, and the tags are joined into the page.",
+      "changed": "Tags: 4"
+    },
+    "add": {
+      "short": "Add",
+      "title": "A new operation is one new class",
+      "body": "A spell checker would be one more class that implements IVisitor. Heading, Paragraph and Image are not touched.",
+      "changed": "Node classes edited: 0"
+    },
+    "why": {
+      "short": "Why",
+      "title": "Add operations without changing the nodes",
+      "body": "Visitor moves an operation out of the classes it works on into its own object, so new operations can be added without editing those classes.",
+      "changed": "Nodes know: Accept(IVisitor)"
+    },
+    "methods": {
+      "short": "Methods",
+      "title": "Every node class carries every operation",
+      "body": "Node declares ToHtml and Words, so each node class writes both.",
+      "changed": "Operations per node class: 2"
+    },
+    "run": {
+      "short": "Run",
+      "title": "Call {{method}} on the document",
+      "body": "The document calls {{method}} on each node and combines the answers.",
+      "changed": "Operation: {{method}}"
+    },
+    "addHard": {
+      "short": "Add",
+      "title": "A new operation edits five classes",
+      "body": "A spell checker means a new abstract method in Node and an override in Heading, Paragraph, Image and Document.",
+      "changed": "Classes edited: 5"
+    },
+    "whyHard": {
+      "short": "Why",
+      "title": "The nodes collect unrelated jobs",
+      "body": "HTML, word counts and spell checks all live inside the node classes. Moving each operation into its own visitor class is what Visitor does.",
+      "changed": "Operations inside nodes: all of them"
+    }
+  },
+  "deeper": {
+    "book": {
+      "title": "A pattern from the leftovers",
+      "body": "Head First Design Patterns covers Visitor briefly in Appendix A, Leftover Patterns, alongside the other patterns it does not give a full chapter."
+    },
+    "a": {
+      "title": "Pick it for the right shape of change",
+      "body": "Visitor suits a set of node types that rarely changes and a list of operations that keeps growing. If you add node types often, plain methods on the nodes are easier, because a new type would otherwise mean a new Visit method in every visitor."
+    },
+    "b": {
+      "title": "Pattern matching is a lighter option",
+      "body": "C# switch expressions with type patterns (node switch { Heading h => ..., Paragraph p => ... }) can write an operation in one place without Accept methods. But when a new node type is added, nothing points you to the switches that miss it, while a new Visit method in IVisitor stops every visitor from compiling until it is written."
+    }
+  },
+  "quiz": {
+    "q": "With visitors, which classes change when you add a spell checker?",
+    "a": "Heading, Paragraph and Image",
+    "b": "Only Document",
+    "c": "None of the node classes: you add a SpellCheck visitor",
+    "answer": "c",
+    "why": "Each node only knows Accept(IVisitor), so a new operation is a new visitor class."
+  }
+}

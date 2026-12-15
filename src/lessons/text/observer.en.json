@@ -1,0 +1,103 @@
+{
+  "title": "Observer",
+  "body": "When a goal is scored, several screens must update. Let them subscribe to the match, or let the match call each screen itself.",
+  "notice": "With an event, the match never names its listeners: screens join and leave at run time. When the match calls them directly, every screen added or removed is an edit to Match.",
+  "controls": {
+    "subscribers": {
+      "label": "Screens following the match"
+    },
+    "useEvents": {
+      "label": "Screens subscribe to an event"
+    }
+  },
+  "steps": {
+    "subscribe": {
+      "short": "Subscribe",
+      "title": "{{n}} screens subscribe",
+      "body": "Each screen adds its own handler to the ScoreChanged event with +=. The match only holds a list of handlers.",
+      "changed": "Subscribers: {{n}}"
+    },
+    "wired": {
+      "short": "Wire",
+      "title": "The match is built with its screens",
+      "body": "Match takes all {{n}} screens in its constructor and keeps a field for each one.",
+      "changed": "Screens Match knows by name: {{n}}"
+    },
+    "goal": {
+      "short": "Goal",
+      "title": "Goal! 1 - 0",
+      "body": "Goal updates the score. Now everyone who cares has to hear about it.",
+      "changed": "Score: 1 - 0"
+    },
+    "notify": {
+      "short": "Notify",
+      "title": "All {{n}} screens get the score",
+      "body": "Each screen receives 1 - 0 and does its own thing with it: show it, push it, log it, count it.",
+      "changed": "Notifications sent: {{n}}"
+    },
+    "leave": {
+      "short": "Leave",
+      "title": "{{last}} stops listening",
+      "body": "{{last}} removes its handler with -=. Nothing in Match changes.",
+      "changed": "Subscribers: one fewer"
+    },
+    "goal2": {
+      "short": "Goal",
+      "title": "Goal! 1 - 1",
+      "body": "The next goal reaches only the screens still subscribed. {{last}} keeps showing the old score, because it chose to leave.",
+      "changed": "Score: 1 - 1"
+    },
+    "add": {
+      "short": "Add",
+      "title": "A new screen just subscribes",
+      "body": "A stadium display would add one more += line where the app is set up. Match is never opened.",
+      "changed": "Edits to Match: 0"
+    },
+    "why": {
+      "short": "Why",
+      "title": "The subject does not know its observers",
+      "body": "Observer lets one object announce a change to any number of others without knowing who they are. In C#, an event does exactly that.",
+      "changed": "Match knows: an event"
+    },
+    "leaveHard": {
+      "short": "Leave",
+      "title": "Stopping {{last}} means editing Match",
+      "body": "To stop updating {{last}}, someone must remove its field, its constructor parameter and its call from Match.",
+      "changed": "Edits to Match: 1"
+    },
+    "addHard": {
+      "short": "Add",
+      "title": "Adding a screen means editing Match again",
+      "body": "A stadium display needs another field, another parameter and another call in Goal. Match grows with every screen.",
+      "changed": "Edits to Match: 2"
+    },
+    "whyHard": {
+      "short": "Why",
+      "title": "The match knows too many screens",
+      "body": "Match should only keep score. Letting screens subscribe, so the match never names them, is what Observer does.",
+      "changed": "Match knows: every screen"
+    }
+  },
+  "deeper": {
+    "book": {
+      "title": "Keeping objects in the know",
+      "body": "Head First Design Patterns gives Observer its own chapter (chapter 2, \"Keeping your Objects in the Know\"), about one object telling many others when something changes."
+    },
+    "a": {
+      "title": "Events are built-in observers",
+      "body": "Microsoft Learn's page on events says the delegate model follows the observer pattern: the sender raises an event without knowing which object or method handles it, and one delegate can hold many handlers."
+    },
+    "b": {
+      "title": "Remember to unsubscribe",
+      "body": "An event keeps a reference to each subscriber. A screen that is closed but never removes its handler stays alive and keeps getting updates, so pair every += with a -= when the subscriber goes away."
+    }
+  },
+  "quiz": {
+    "q": "A new screen wants the score. With an event, what changes?",
+    "a": "Nothing in Match: the screen adds its handler with +=",
+    "b": "Match gets a new field and a new call",
+    "c": "Every screen must be told about the new one",
+    "answer": "a",
+    "why": "The match raises its event without knowing who listens, so a new listener only subscribes."
+  }
+}

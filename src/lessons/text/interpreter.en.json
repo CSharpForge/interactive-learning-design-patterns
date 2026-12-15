@@ -1,0 +1,108 @@
+{
+  "title": "Interpreter",
+  "body": "Marketing writes discount rules like \"total > 100 and member or items > 5\". Turn the rule text into a tree of small rule objects that check a cart, or write the rule into the code by hand.",
+  "notice": "Each word of the rule becomes an object that knows how to check itself, and And or Or combine their children. Change the text and a new tree is built: no code change, no deploy.",
+  "controls": {
+    "cart": {
+      "label": "The cart",
+      "options": {
+        "member": "a member, 150 total, 2 items",
+        "guest": "a guest, 150 total, 2 items",
+        "bulk": "a guest, 60 total, 8 items"
+      }
+    },
+    "useInterpreter": {
+      "label": "Rules are read from text"
+    }
+  },
+  "steps": {
+    "rule": {
+      "short": "Rule",
+      "title": "The rule is plain text",
+      "body": "\"total > 100 and member or items > 5\" is stored as text, outside the code. Checking it against {{cart}}.",
+      "changed": "Rule: text"
+    },
+    "hardRule": {
+      "short": "Rule",
+      "title": "The rule is written in code",
+      "body": "The same rule sits in Price as an if-expression. Checking it against {{cart}}.",
+      "changed": "Rule: inside Price"
+    },
+    "parse": {
+      "short": "Parse",
+      "title": "The text becomes a tree",
+      "body": "Parse splits on \"or\" first, then \"and\", so \"and\" binds tighter. The result is an Or whose left side is an And.",
+      "changed": "Rule objects: 5"
+    },
+    "leaves": {
+      "short": "Leaves",
+      "title": "Each condition checks the cart",
+      "body": "Total over 100? Member? More than 5 items? Each answers true or false for this cart (total {{total}}, {{items}} items).",
+      "changed": "Conditions checked: 3"
+    },
+    "combine": {
+      "short": "Combine",
+      "title": "And and Or combine the answers",
+      "body": "And needs both of its children; Or needs either. The answer climbs to the top of the tree.",
+      "changed": "Conditions checked: 5"
+    },
+    "priceOff": {
+      "short": "Price",
+      "title": "The rule matches: pay {{price}}",
+      "body": "The cart gets 10% off, so it costs {{price}} instead of {{total}}.",
+      "changed": "Price: {{price}}"
+    },
+    "priceFull": {
+      "short": "Price",
+      "title": "No match: pay {{price}}",
+      "body": "The rule does not match this cart, so it pays the full {{total}}.",
+      "changed": "Price: {{price}}"
+    },
+    "change": {
+      "short": "Change",
+      "title": "Marketing edits the text",
+      "body": "The rule becomes \"total > 100 or member\". Parse builds a new, smaller tree, and this cart now pays {{newPrice}}. Nobody touched the code.",
+      "changed": "Deploys for a rule change: 0"
+    },
+    "why": {
+      "short": "Why",
+      "title": "One class per grammar rule",
+      "body": "Interpreter represents each rule of a small language as a class, and a sentence in that language as a tree of those objects that can evaluate itself.",
+      "changed": "Rules live in: text"
+    },
+    "changeHard": {
+      "short": "Change",
+      "title": "A new rule needs a developer",
+      "body": "To change the rule to \"total > 100 or member\", someone edits Price, builds, tests and deploys. Marketing has to wait for a release.",
+      "changed": "Deploys for a rule change: 1"
+    },
+    "whyHard": {
+      "short": "Why",
+      "title": "The rule is frozen into the program",
+      "body": "Fine while rules never change. When they change often, reading them from text into a tree of rule objects is what Interpreter does.",
+      "changed": "Rules live in: code"
+    }
+  },
+  "deeper": {
+    "book": {
+      "title": "A pattern from the leftovers",
+      "body": "Head First Design Patterns covers Interpreter briefly in Appendix A, Leftover Patterns, alongside the other patterns it does not give a full chapter."
+    },
+    "a": {
+      "title": "Keep the language small",
+      "body": "A class per rule works well for a handful of rules. For a bigger language, with brackets, precedence levels and error messages, a proper parser or an existing expression library is easier to maintain."
+    },
+    "b": {
+      "title": "The tree is a Composite",
+      "body": "And and Or hold other rules, and leaves like IsMember hold none, yet all of them answer Matches. That is the Composite pattern from lesson 10, with the evaluation as its shared operation."
+    }
+  },
+  "quiz": {
+    "q": "Marketing changes \"and\" to \"or\" in the rule. With the interpreter, what has to happen?",
+    "a": "Nothing in code: the new text is parsed into a new tree",
+    "b": "A developer edits Price and deploys",
+    "c": "A new Or class must be written",
+    "answer": "a",
+    "why": "Or already exists, and the rule is read from text, so a new tree is built from the new sentence."
+  }
+}

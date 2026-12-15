@@ -1,0 +1,121 @@
+{
+  "title": "Chain of Responsibility",
+  "body": "A request for a report must pass a sign-in check, a rate limit and a cache before the report is built. Put each check in its own handler and link them, or write every check into the endpoint.",
+  "notice": "Each handler either answers or passes the request to the next one. Watch where the marker stops: the handlers after it never run. Separate handlers can be reused; checks written inline get copied.",
+  "controls": {
+    "request": {
+      "label": "The request comes from",
+      "options": {
+        "guest": "a visitor who is not signed in",
+        "flood": "a script calling too often",
+        "cached": "a user, report already cached",
+        "fresh": "a user, report not cached"
+      }
+    },
+    "useChain": {
+      "label": "One handler per check"
+    }
+  },
+  "steps": {
+    "arrive": {
+      "short": "Arrive",
+      "title": "GET /report arrives",
+      "body": "The request starts at the first check. Each check can answer it or let it go further.",
+      "changed": "Checks ahead: 3, then the report"
+    },
+    "passSigned": {
+      "short": "Signed in",
+      "title": "Signed in? Yes",
+      "body": "The request has a user, so it moves on to the next check.",
+      "changed": "Passed on: sign-in check"
+    },
+    "passRate": {
+      "short": "Rate",
+      "title": "Too many calls? No",
+      "body": "The caller has not made over 100 recent calls, so the request moves on.",
+      "changed": "Passed on: rate limit"
+    },
+    "passCache": {
+      "short": "Cache",
+      "title": "In the cache? No",
+      "body": "Nobody asked for this report recently, so the request moves on to be built.",
+      "changed": "Passed on: cache"
+    },
+    "stopGuest": {
+      "short": "Stop",
+      "title": "Not signed in: 401",
+      "body": "There is no user, so the sign-in check answers at once. The checks after it never see the request.",
+      "changed": "Answered by: sign-in check"
+    },
+    "stopFlood": {
+      "short": "Stop",
+      "title": "Too many calls: 429",
+      "body": "The caller made over 100 recent calls, so the rate limit answers \"slow down\". The cache and the report are spared the work.",
+      "changed": "Answered by: rate limit"
+    },
+    "hitCache": {
+      "short": "Cache",
+      "title": "Found in the cache: 200",
+      "body": "The report was built a moment ago, so the cache answers with the saved copy. The report is not built again.",
+      "changed": "Answered by: cache"
+    },
+    "answer": {
+      "short": "Report",
+      "title": "The report is built: 200",
+      "body": "Every check passed, so the last handler builds the report.",
+      "changed": "Answered by: report"
+    },
+    "reply": {
+      "short": "Reply",
+      "title": "The answer goes back: {{status}}",
+      "body": "Whoever answered, the caller gets one response. It never needed to know which check stopped it.",
+      "changed": "HTTP status: {{status}}"
+    },
+    "reuse": {
+      "short": "Reuse",
+      "title": "Other endpoints reuse the same links",
+      "body": "An export endpoint can link SignedIn and RateLimit in front of its own handler. A new check is one new class added to the chain.",
+      "changed": "Checks copied: 0"
+    },
+    "why": {
+      "short": "Why",
+      "title": "Give several objects a chance to answer",
+      "body": "Chain of Responsibility passes a request along a line of handlers until one deals with it. The sender does not know which one will.",
+      "changed": "Each handler knows: the next one"
+    },
+    "copyHard": {
+      "short": "Copy",
+      "title": "The export endpoint copies the checks",
+      "body": "ExportEndpoint needs the same sign-in and rate-limit checks, so they are pasted in. A fix to one copy has to be made twice.",
+      "changed": "Checks copied: 2"
+    },
+    "whyHard": {
+      "short": "Why",
+      "title": "One method holds every check",
+      "body": "The endpoint mixes security, limits, caching and the real work. Putting each check in its own linked handler is what Chain of Responsibility does.",
+      "changed": "Checks inside ReportEndpoint: 3"
+    }
+  },
+  "deeper": {
+    "book": {
+      "title": "Passing a request along",
+      "body": "Design Patterns describes Chain of Responsibility in chapter 5, Behavioral Patterns (the publisher has this pattern's pages online), and Head First Design Patterns covers it briefly in Appendix A, Leftover Patterns."
+    },
+    "a": {
+      "title": "ASP.NET Core is built this way",
+      "body": "Microsoft Learn describes middleware as a pipeline where each component chooses whether to pass the request to the next one, and can do work before and after it. One that answers without calling the next is called terminal middleware."
+    },
+    "b": {
+      "title": "Order matters",
+      "body": "Put cheap checks that reject the most requests first. Here the sign-in check runs before the cache, so a visitor who is not signed in can never be served a cached report."
+    }
+  },
+  "quiz": {
+    "q": "A request is answered by the cache. What happens to the report handler?",
+    "a": "It runs anyway, after the cache",
+    "b": "It builds a copy for the cache",
+    "c": "It never sees the request",
+    "answer": "c",
+    "why": "A handler that answers does not call the next one, so the rest of the chain is skipped."
+  }
+}

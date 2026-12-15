@@ -110,6 +110,41 @@ const STYLE: Record<string, { icon: string; hue: Hue }> = {
   song3: { icon: 'phone', hue: 'butter' },
   song4: { icon: 'phone', hue: 'peach' },
   song5: { icon: 'phone', hue: 'violet' },
+  // lesson 20
+  match: { icon: 'flag', hue: 'violet' },
+  scoreboard: { icon: 'tv', hue: 'sky' },
+  phoneApp: { icon: 'phone', hue: 'mint' },
+  commentary: { icon: 'doc', hue: 'butter' },
+  stats: { icon: 'cpu', hue: 'peach' },
+  // lesson 21
+  req: { icon: 'laptop', hue: 'violet' },
+  signedIn: { icon: 'lock', hue: 'butter' },
+  rateLimit: { icon: 'gate', hue: 'peach' },
+  cacheH: { icon: 'cache', hue: 'sky' },
+  reportH: { icon: 'doc', hue: 'mint' },
+  // lesson 22
+  form: { icon: 'laptop', hue: 'violet' },
+  country: { icon: 'globe', hue: 'sky' },
+  shippingList: { icon: 'deploy', hue: 'mint' },
+  coupon: { icon: 'card', hue: 'butter' },
+  totalLabel: { icon: 'flag', hue: 'peach' },
+  // lesson 23 (stack layers use the hue only)
+  save3: { icon: 'doc', hue: 'peach' },
+  save2: { icon: 'doc', hue: 'mint' },
+  save1: { icon: 'doc', hue: 'butter' },
+  hero: { icon: 'users', hue: 'violet' },
+  // lesson 24
+  docRoot: { icon: 'book', hue: 'violet' },
+  heading: { icon: 'flag', hue: 'butter' },
+  para1: { icon: 'doc', hue: 'sky' },
+  image: { icon: 'camera', hue: 'mint' },
+  para2: { icon: 'doc', hue: 'sky' },
+  // lesson 25
+  iOr: { icon: 'build', hue: 'violet' },
+  iAnd: { icon: 'build', hue: 'butter' },
+  iTotal: { icon: 'card', hue: 'sky' },
+  iMember: { icon: 'users', hue: 'mint' },
+  iItems: { icon: 'inbox', hue: 'peach' },
 }
 
 /** A route scene: node ids in order, a status per node, where the marker is, and what it carries. */

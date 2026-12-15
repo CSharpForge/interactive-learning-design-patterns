@@ -1,0 +1,101 @@
+{
+  "title": "Mediator",
+  "body": "On a checkout form, the country changes the shipping options and the coupon box, and the coupon changes the total. Let the widgets report to the form, or let them call each other.",
+  "notice": "With a mediator, each widget knows only the form, and the rules about who updates whom live in one method. Without it, widgets hold references to each other and cannot be used anywhere else.",
+  "controls": {
+    "changed": {
+      "label": "The shopper changes",
+      "options": {
+        "country": "the country",
+        "coupon": "the coupon"
+      }
+    },
+    "useMediator": {
+      "label": "Widgets talk through the form"
+    }
+  },
+  "steps": {
+    "widgets": {
+      "short": "Widgets",
+      "title": "Four widgets, no links between them",
+      "body": "Each widget knows only one thing: the form it belongs to, behind the IFormMediator interface.",
+      "changed": "Links between widgets: 0"
+    },
+    "widgetsHard": {
+      "short": "Widgets",
+      "title": "Widgets wired to each other",
+      "body": "CountryBox holds the shipping list, the coupon box and the total. CouponBox holds the total. The form only places them on the page.",
+      "changed": "Links between widgets: 4"
+    },
+    "change": {
+      "short": "Change",
+      "title": "The shopper runs {{act}}",
+      "body": "A widget changes. Now the widgets that depend on it have to catch up.",
+      "changed": "Changed: {{act}}"
+    },
+    "decide": {
+      "short": "Decide",
+      "title": "The form decides who reacts",
+      "body": "The widget only calls Notify. The form's Changed method looks at who sent it and works out what else must change.",
+      "changed": "Rules live in: CheckoutForm"
+    },
+    "update": {
+      "short": "Update",
+      "title": "The form updates what depends on it",
+      "body": "The form tells each affected widget what to show. The widgets never call each other.",
+      "changed": "Widgets updated: {{n}}"
+    },
+    "updateDirect": {
+      "short": "Update",
+      "title": "The widget updates the others itself",
+      "body": "The changed widget calls the widgets it holds and updates them. Its rules are hidden inside its own code.",
+      "changed": "Widgets updated: {{n}}"
+    },
+    "reuse": {
+      "short": "Reuse",
+      "title": "CountryBox fits on any form",
+      "body": "A profile page can use the same CountryBox with its own mediator. The widget does not care what happens after it reports a change.",
+      "changed": "Widgets reusable alone: 4"
+    },
+    "why": {
+      "short": "Why",
+      "title": "Talk through one object",
+      "body": "Mediator puts the way a group of objects interact into one object, so they do not refer to each other directly and each can change on its own.",
+      "changed": "Each widget knows: IFormMediator"
+    },
+    "reuseHard": {
+      "short": "Reuse",
+      "title": "CountryBox cannot go anywhere alone",
+      "body": "To put a country picker on the profile page, you must also bring a shipping list, a coupon box and a total, even though that page has none.",
+      "changed": "Widgets that need others: 2"
+    },
+    "whyHard": {
+      "short": "Why",
+      "title": "The rules are scattered",
+      "body": "Who updates whom is spread across the widgets. Moving those rules into one object that every widget reports to is what Mediator does.",
+      "changed": "Links between widgets: 4"
+    }
+  },
+  "deeper": {
+    "book": {
+      "title": "A pattern from the leftovers",
+      "body": "Head First Design Patterns covers Mediator briefly in Appendix A, Leftover Patterns, alongside the other patterns it does not give a full chapter."
+    },
+    "a": {
+      "title": "Mediator or Observer?",
+      "body": "Both decouple objects. With Observer, one object broadcasts and does not care who listens. With Mediator, one object knows the whole group and coordinates it, so the rules for the group live in one place."
+    },
+    "b": {
+      "title": "Keep the mediator small",
+      "body": "A mediator that coordinates everything in an app becomes a huge class that is hard to change. Use one per screen or per feature, not one for the whole program."
+    }
+  },
+  "quiz": {
+    "q": "With a mediator, what does CountryBox know about the coupon box?",
+    "a": "It holds a reference to it",
+    "b": "Nothing: it only tells the form that it changed",
+    "c": "It knows its Enabled property",
+    "answer": "b",
+    "why": "Each widget reports to the form, and the form decides which other widgets react."
+  }
+}

@@ -3,6 +3,7 @@ import { composition, programToInterface } from './basics'
 import { abstractFactory, builder, factoryMethod, prototype, singleton } from './creating'
 import { adapter, bridge, composite, decorator, facade, flyweight, proxy } from './composing'
 import { command, iterator, state, strategy, templateMethod } from './choosing'
+import { chainOfResponsibility, interpreter, mediator, memento, observer, visitor } from './together'
 
 export { TOPIC } from './topic'
 
@@ -12,6 +13,7 @@ export const chapters: Chapter[] = [
   { id: 'creating', lessons: [factoryMethod, abstractFactory, builder, prototype, singleton] },
   { id: 'composing', lessons: [adapter, bridge, composite, decorator, facade, flyweight, proxy] },
   { id: 'choosing', lessons: [strategy, templateMethod, state, command, iterator] },
+  { id: 'together', lessons: [observer, chainOfResponsibility, mediator, memento, visitor, interpreter] },
 ]
 
 export interface NumberedLesson extends Lesson {

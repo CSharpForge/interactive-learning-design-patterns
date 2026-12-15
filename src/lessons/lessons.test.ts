@@ -17,11 +17,11 @@ function combos(l: Lesson): Params[] {
 const has = (key: string) => i18n.exists(key, { lng: 'en' })
 
 describe('lesson registry', () => {
-  it('has unique ids, sequential numbers and 19 lessons in 4 chapters', () => {
+  it('has unique ids, sequential numbers and 25 lessons in 5 chapters', () => {
     expect(new Set(lessons.map((l) => l.id)).size).toBe(lessons.length)
     expect(lessons.map((l) => l.number)).toEqual(lessons.map((_, i) => i + 1))
-    expect(lessons).toHaveLength(19)
-    expect(chapters).toHaveLength(4)
+    expect(lessons).toHaveLength(25)
+    expect(chapters).toHaveLength(5)
   })
 
   it('has English text for every chapter and lesson header', () => {
@@ -279,6 +279,65 @@ describe('what the lessons teach', () => {
       expect(last(story('iterator', { storage, useIterator: true }), 'visited')).toBe(5)
       expect(last(story('iterator', { storage, useIterator: true }), 'playerLoops')).toBe(1)
       expect(last(story('iterator', { storage, useIterator: false }), 'playerLoops')).toBe(3)
+    }
+  })
+
+  it('an event reaches every subscriber and never needs Match edited; direct calls do', () => {
+    for (const subscribers of [2, 3, 4]) {
+      expect(last(story('observer', { subscribers, useEvents: true }), 'notified')).toBe(subscribers * 2 - 1)
+      expect(last(story('observer', { subscribers, useEvents: true }), 'matchEdits')).toBe(0)
+      expect(last(story('observer', { subscribers, useEvents: false }), 'matchEdits')).toBe(2)
+    }
+    expect(code('observer', { subscribers: 2, useEvents: true })).not.toContain('stats')
+    expect(code('observer', { subscribers: 2, useEvents: true })).toContain('match.ScoreChanged -= app.Push;')
+  })
+
+  it('a chain stops at the handler that answers, and checks are only copied without it', () => {
+    const want: Record<string, [number, number]> = { guest: [1, 401], flood: [2, 429], cached: [3, 200], fresh: [4, 200] }
+    for (const [request, [handlers, status]] of Object.entries(want)) {
+      for (const useChain of [true, false]) {
+        const s = story('chain', { request, useChain })
+        expect(last(s, 'handlers')).toBe(handlers)
+        expect(last(s, 'httpStatus')).toBe(status)
+        expect(last(s, 'copiedChecks')).toBe(useChain ? 0 : 2)
+      }
+    }
+  })
+
+  it('a mediator leaves no links between widgets and updates the same widgets', () => {
+    for (const changed of ['country', 'coupon']) {
+      const on = story('mediator', { changed, useMediator: true }), off = story('mediator', { changed, useMediator: false })
+      expect(last(on, 'widgetLinks')).toBe(0)
+      expect(last(off, 'widgetLinks')).toBe(4)
+      expect(last(on, 'updated')).toBe(last(off, 'updated'))
+    }
+  })
+
+  it('a memento restores every field; copying fields by hand forgets the gold', () => {
+    for (const saves of [1, 2, 3]) {
+      expect(last(story('memento', { saves, useMemento: true }), 'wrongFields')).toBe(0)
+      expect(last(story('memento', { saves, useMemento: false }), 'wrongFields')).toBe(1)
+      expect(last(story('memento', { saves, useMemento: true }), 'snapshots')).toBe(saves)
+    }
+    expect(last(story('memento', { saves: 2, useMemento: false }), 'publicSetters')).toBe(3)
+  })
+
+  it('a visitor visits all four nodes and adds operations without editing node classes', () => {
+    for (const operation of ['words', 'html']) {
+      expect(last(story('visitor', { operation, useVisitor: true }), 'nodesVisited')).toBe(4)
+      expect(last(story('visitor', { operation, useVisitor: true }), 'classesEdited')).toBe(0)
+      expect(last(story('visitor', { operation, useVisitor: false }), 'classesEdited')).toBe(5)
+    }
+  })
+
+  it('the interpreter prices carts like the hand-written rule, and a rule change needs no deploy', () => {
+    const want: Record<string, number> = { member: 135, guest: 150, bulk: 54 }
+    for (const [cart, price] of Object.entries(want)) {
+      const on = story('interpreter', { cart, useInterpreter: true }), off = story('interpreter', { cart, useInterpreter: false })
+      expect(peak(off, 'price')).toBe(price)
+      expect(on.find((x) => x.key.startsWith('price'))!.metrics.find((x) => x.id === 'price')!.n).toBe(price)
+      expect(last(on, 'deploys')).toBe(0)
+      expect(last(off, 'deploys')).toBe(1)
     }
   })
 })
