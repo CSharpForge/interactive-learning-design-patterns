@@ -1,0 +1,94 @@
+{
+  "title": "Singleton",
+  "body": "An app wants exactly one Settings object. Watch two threads ask for it at the same moment, with and without a thread-safe singleton.",
+  "notice": "The naive \"if it is null, create it\" is two steps. Two threads can both see null and both create one.",
+  "controls": {
+    "threadSafe": {
+      "label": "Use Lazy<T> (thread-safe)"
+    }
+  },
+  "steps": {
+    "one": {
+      "short": "One",
+      "title": "Exactly one Settings",
+      "body": "The constructor is private, so nobody else can call new Settings(). Everyone goes through the static Instance property.",
+      "changed": "Instances: 0"
+    },
+    "askA": {
+      "short": "A asks",
+      "title": "Thread A asks for Instance",
+      "body": "Thread A reads Instance. The object does not exist yet, so this call has to create it.",
+      "changed": "Callers: 1"
+    },
+    "askB": {
+      "short": "B asks",
+      "title": "Thread B asks at the same moment",
+      "body": "Before A has stored its object, B runs the same check. The field is still null, so B decides to create one too.",
+      "changed": "Callers: 2"
+    },
+    "two": {
+      "short": "Two!",
+      "title": "Two Settings objects",
+      "body": "Both threads ran new Settings(). The \"single\" instance exists twice, and each thread holds a different one.",
+      "changed": "Instances: 2"
+    },
+    "split": {
+      "short": "Split",
+      "title": "A change goes missing",
+      "body": "Thread A switches the theme to dark. Thread B reads its own object and still sees light.",
+      "changed": "B sees: light"
+    },
+    "fix": {
+      "short": "Fix",
+      "title": "Check and create must be one step",
+      "body": "\"If null, create\" is two steps, and another thread can run in between. Turn on Lazy<T> to let the runtime do it safely.",
+      "changed": "Needed: thread safety"
+    },
+    "waitB": {
+      "short": "B waits",
+      "title": "Thread B waits for the same object",
+      "body": "Lazy<T> lets only one thread create the value. B waits for that result instead of making its own.",
+      "changed": "Callers: 2"
+    },
+    "same": {
+      "short": "Same",
+      "title": "Both get the same object",
+      "body": "There is exactly one Settings, and both threads hold it.",
+      "changed": "Instances: 1"
+    },
+    "shared": {
+      "short": "Shared",
+      "title": "A change is seen by everyone",
+      "body": "A switches the theme to dark and B sees dark too, because there is only one object.",
+      "changed": "B sees: dark"
+    },
+    "cost": {
+      "short": "Cost",
+      "title": "One instance is also a global",
+      "body": "Any code can reach Settings.Instance, which hides who depends on it and makes tests share state. Often it is simpler to create one object at start-up and pass it in.",
+      "changed": "Watch for: hidden global state"
+    }
+  },
+  "deeper": {
+    "book": {
+      "title": "The classic singleton and threads",
+      "body": "Head First Design Patterns (chapter 5) takes apart the classic Singleton, then shows the trouble it has with multiple threads and ways to fix it. Design Patterns covers Singleton in its chapter on creational patterns (chapter 3), and its Abstract Factory entry notes that a concrete factory is often a singleton."
+    },
+    "a": {
+      "title": "Lazy<T> is thread-safe by default",
+      "body": "Microsoft's documentation on lazy initialization says Lazy<T> objects are thread-safe by default: the first thread to read Value creates the object, and every thread then shares it."
+    },
+    "b": {
+      "title": "Let the container hold the one instance",
+      "body": "In .NET apps, the dependency injection container can register a class with a singleton lifetime (AddSingleton). One shared object is created and passed in, with no static Instance property."
+    }
+  },
+  "quiz": {
+    "q": "Why can the naive \"if (instance is null) instance = new Settings()\" create two objects?",
+    "a": "Because the constructor is private",
+    "b": "Because two threads can both see null before either stores its object",
+    "c": "Because static fields are copied for each thread",
+    "answer": "b",
+    "why": "The check and the assignment are separate steps, so two threads can pass the check at the same time."
+  }
+}

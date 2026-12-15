@@ -1,0 +1,106 @@
+{
+  "title": "Builder",
+  "body": "A report can have a title, a table, a chart and a summary, in any mix. Build it step by step and see where the rules are checked.",
+  "notice": "Optional parts are calls you skip, not nulls you pass. And Build() checks the rules once, so a half-made report never gets out.",
+  "controls": {
+    "title": {
+      "label": "Add a title"
+    },
+    "chart": {
+      "label": "Add a chart"
+    },
+    "summary": {
+      "label": "Add a summary"
+    }
+  },
+  "steps": {
+    "begin": {
+      "short": "Start",
+      "title": "Start a builder",
+      "body": "new ReportBuilder() holds the parts while you collect them. No report exists yet.",
+      "changed": "Reports built: 0"
+    },
+    "title": {
+      "short": "Title",
+      "title": ".Title(\"March\")",
+      "body": "Each call stores one part and returns the builder, so the calls chain on one line.",
+      "changed": "Parts added: {{parts}}"
+    },
+    "noTitle": {
+      "short": "No title",
+      "title": "No title this time",
+      "body": "You simply do not call Title. The builder lets it pass for now; the check comes at the end.",
+      "changed": "Title: missing"
+    },
+    "table": {
+      "short": "Table",
+      "title": ".Table()",
+      "body": "Add the table. Every part is a named call, so the code reads like the report it makes.",
+      "changed": "Parts added: {{parts}}"
+    },
+    "chart": {
+      "short": "Chart",
+      "title": ".Chart()",
+      "body": "Add the chart. Which parts to add is up to the caller.",
+      "changed": "Parts added: {{parts}}"
+    },
+    "noChart": {
+      "short": "Skip",
+      "title": "Skip the chart",
+      "body": "No chart call, no chart, and nothing to pass as null.",
+      "changed": "Nulls avoided: {{skipped}}"
+    },
+    "summary": {
+      "short": "Summary",
+      "title": ".Summary()",
+      "body": "Add the summary.",
+      "changed": "Parts added: {{parts}}"
+    },
+    "noSummary": {
+      "short": "Skip",
+      "title": "Skip the summary",
+      "body": "Skipped parts cost nothing. A constructor that took every option would need a null here.",
+      "changed": "Nulls avoided: {{skipped}}"
+    },
+    "build": {
+      "short": "Build",
+      "title": ".Build(): a finished report",
+      "body": "Build checks the rules (a title is required) and only then creates the Report. Callers only ever see complete reports.",
+      "changed": "Reports built: 1"
+    },
+    "refuse": {
+      "short": "Build",
+      "title": ".Build() refuses",
+      "body": "There is no title, so Build throws instead of handing out an incomplete report. The mistake shows up here, not somewhere later.",
+      "changed": "Reports built: 0"
+    },
+    "why": {
+      "short": "Why",
+      "title": "Step by step, then all at once",
+      "body": "A builder keeps how an object is put together apart from the finished object. Many optional parts stay readable, and the result is checked in one place.",
+      "changed": "Half-made reports: 0"
+    }
+  },
+  "deeper": {
+    "book": {
+      "title": "Assemble, then hand over",
+      "body": "Design Patterns describes Builder in its catalog of creational patterns (chapter 3). Head First Design Patterns covers it among its leftover patterns (appendix A), with a short section on why you would use it."
+    },
+    "a": {
+      "title": "Chained calls in .NET",
+      "body": "Returning the builder from each method is what lets calls chain. .NET uses the same style, for example StringBuilder.Append returns the StringBuilder."
+    },
+    "b": {
+      "title": "Sometimes a record is enough",
+      "body": "For a few optional values, a C# record or a constructor with named optional parameters can be simpler. A builder pays off when building takes several steps or needs a check at the end."
+    }
+  },
+  "quiz": {
+    "q": "Where does the builder in this lesson check that a report has a title?",
+    "a": "In every part method",
+    "b": "In Build(), before the report is created",
+    "c": "Nowhere",
+    "answer": "b",
+    "why": "Build checks the rules once and throws if the title is missing, so no incomplete report is ever created."
+  }
+}

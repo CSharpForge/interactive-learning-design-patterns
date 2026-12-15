@@ -1,0 +1,104 @@
+{
+  "title": "Prototype",
+  "body": "Setting up a goblin is costly, so the game sets one up and clones it. Pick a shallow or a deep copy and watch a buff spread, or stay put.",
+  "notice": "A shallow copy shares the Buffs list with the prototype. One Add on a clone and every goblin is burning.",
+  "controls": {
+    "copy": {
+      "label": "How Clone copies",
+      "options": {
+        "shallow": "Shallow copy",
+        "deep": "Deep copy"
+      }
+    }
+  },
+  "steps": {
+    "setup": {
+      "short": "Set up",
+      "title": "Set up one goblin",
+      "body": "The prototype goblin is created once, with its health and an empty list of buffs. Doing that full set-up for every goblin would be slow.",
+      "changed": "Full set-ups: 1"
+    },
+    "clone": {
+      "short": "Clone",
+      "title": "Ask the prototype to copy itself",
+      "body": "The spawner calls Clone on the prototype. No constructor runs and nothing is set up again.",
+      "changed": "Clone() called"
+    },
+    "copyShallow": {
+      "short": "Copy",
+      "title": "MemberwiseClone: a shallow copy",
+      "body": "MemberwiseClone copies each field. Health is a number, so its value is copied. Buffs holds a reference, so the clone gets the same list, not a new one.",
+      "changed": "Clone shares the Buffs list"
+    },
+    "copyDeep": {
+      "short": "Copy",
+      "title": "Copy the fields, then the list",
+      "body": "MemberwiseClone copies the fields, then Clone gives the copy a new list with the same items.",
+      "changed": "Clone has its own list"
+    },
+    "buff": {
+      "short": "Buff",
+      "title": "The clone catches fire",
+      "body": "The spawner adds a \"burning\" buff to the new goblin's list.",
+      "changed": "Clone buffs: 1"
+    },
+    "leak": {
+      "short": "Leak",
+      "title": "The prototype is burning too",
+      "body": "Both goblins point at one list, so the prototype now has the buff as well, though nobody touched it.",
+      "changed": "Buffs on the prototype: 1"
+    },
+    "safe": {
+      "short": "Safe",
+      "title": "The prototype is untouched",
+      "body": "The clone changed its own list. The prototype still has no buffs.",
+      "changed": "Buffs on the prototype: 0"
+    },
+    "manyShallow": {
+      "short": "Spawn",
+      "title": "{{more}} more goblins, all burning",
+      "body": "Every new clone shares the same list, which already says \"burning\". The bug spreads to goblins that were never hit.",
+      "changed": "Clones: 11, all burning"
+    },
+    "manyDeep": {
+      "short": "Spawn",
+      "title": "{{more}} more goblins, cheaply",
+      "body": "Each clone starts from the clean prototype with a list of its own. There was still only one full set-up.",
+      "changed": "Clones: 11, full set-ups: 1"
+    },
+    "whyShallow": {
+      "short": "Why",
+      "title": "Know what your copy shares",
+      "body": "Cloning saves set-up, but a shallow copy shares every object the original refers to. Copy the ones that can change yourself.",
+      "changed": "Fix: copy the list too"
+    },
+    "whyDeep": {
+      "short": "Why",
+      "title": "Clone, don't rebuild",
+      "body": "A prototype is a ready-made object you copy. Copying its changeable parts as well keeps every copy independent.",
+      "changed": "Copies: independent"
+    }
+  },
+  "deeper": {
+    "book": {
+      "title": "Clone a ready-made object",
+      "body": "Design Patterns covers Prototype in its chapter on creational patterns (chapter 3). Its Abstract Factory entry describes a factory that keeps one prototype of each product and clones it, which saves writing a new factory class for every family. Head First Design Patterns covers Prototype among its leftover patterns (appendix A)."
+    },
+    "a": {
+      "title": "MemberwiseClone is shallow",
+      "body": "Microsoft's documentation says MemberwiseClone copies an object's fields: values are copied, but for reference types only the reference is copied, so the original and the clone point to the same object."
+    },
+    "b": {
+      "title": "with is shallow too",
+      "body": "A with expression on a C# record makes a copy with some properties changed. It is also a shallow copy: a list inside the record is shared by both."
+    }
+  },
+  "quiz": {
+    "q": "After a shallow copy, what do the original and the clone share?",
+    "a": "Nothing at all",
+    "b": "The objects they refer to, such as a list",
+    "c": "Only their numbers",
+    "answer": "b",
+    "why": "A shallow copy copies references, not the objects they point to, so both end up using the same list."
+  }
+}

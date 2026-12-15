@@ -1,0 +1,114 @@
+{
+  "title": "Program to an interface",
+  "body": "A checkout must tell customers their order is placed. See what changes when it depends on an interface, and when it depends on one concrete class.",
+  "notice": "With the interface, swapping the channel or using a test fake touches one line outside Checkout. Without it, every swap means editing Checkout itself.",
+  "controls": {
+    "notifier": {
+      "label": "How customers are told",
+      "options": {
+        "email": "Email",
+        "sms": "SMS",
+        "push": "Push notification"
+      }
+    },
+    "useInterface": {
+      "label": "Checkout depends on an interface"
+    }
+  },
+  "steps": {
+    "need": {
+      "short": "Need",
+      "title": "An order is placed",
+      "body": "Checkout has to tell the customer. How the message travels is likely to change, so Checkout should not care about it.",
+      "changed": "Task: notify the customer"
+    },
+    "contract": {
+      "short": "Contract",
+      "title": "Describe the job, not the tool",
+      "body": "INotifier says what any notifier can do: Send(to, text). Checkout keeps a reference of that type and nothing more.",
+      "changed": "Implementations: 3"
+    },
+    "plug": {
+      "short": "Plug in",
+      "title": "Plug in: {{name}}",
+      "body": "At start-up the app creates the {{name}} notifier and passes it to Checkout. Checkout accepts it without knowing its class.",
+      "changed": "{{name}} plugged in"
+    },
+    "call": {
+      "short": "Call",
+      "title": "Send goes through the contract",
+      "body": "Checkout calls Send. The call lands in the {{name}} class, because that is the object it was given.",
+      "changed": "Message sent: {{name}}"
+    },
+    "swap": {
+      "short": "Swap",
+      "title": "Switch to {{other}}",
+      "body": "To change the channel, pass a different object in. The only line that changes is where Checkout is created. Checkout itself is untouched.",
+      "changed": "Edits to Checkout: 0"
+    },
+    "test": {
+      "short": "Test",
+      "title": "Tests use a fake",
+      "body": "A test hands Checkout a fake notifier that only records what it was asked to send. No real message goes out.",
+      "changed": "Real messages from tests: 0"
+    },
+    "why": {
+      "short": "Why",
+      "title": "Depend on what it does",
+      "body": "Code that depends on an interface works with any class that keeps the contract, including ones written next year.",
+      "changed": "Checkout: no reason to change"
+    },
+    "hardwired": {
+      "short": "Wired",
+      "title": "Checkout builds its own sender",
+      "body": "Checkout creates a concrete {{name}} sender in a field, with new. The class name is now written inside Checkout.",
+      "changed": "Implementations: 1"
+    },
+    "callDirect": {
+      "short": "Call",
+      "title": "The call goes straight to {{name}}",
+      "body": "It works and the message goes out. But Checkout can only ever talk to this one class.",
+      "changed": "Message sent: {{name}}"
+    },
+    "swapHard": {
+      "short": "Swap",
+      "title": "Switching to {{other}} means editing Checkout",
+      "body": "There is no slot to plug {{other}} into. You open Checkout, change the field, then rebuild and retest code that has nothing to do with messages.",
+      "changed": "Edits to Checkout: 1"
+    },
+    "testHard": {
+      "short": "Test",
+      "title": "A test sends a real message",
+      "body": "Testing Checkout now runs the real {{name}} sender, because there is no way to hand it anything else.",
+      "changed": "Real messages from tests: 1"
+    },
+    "whyHard": {
+      "short": "Why",
+      "title": "new inside a class is a fixed choice",
+      "body": "The new inside Checkout made the decision for good. Moving that choice out, behind an interface, is what frees it.",
+      "changed": "Tied to: one class"
+    }
+  },
+  "deeper": {
+    "book": {
+      "title": "Separate what changes",
+      "body": "Head First Design Patterns (chapter 1) starts by separating the parts of a program that change from the parts that stay the same. It puts each changing behaviour behind an interface, then shows the behaviour being set while the program runs. Design Patterns begins (chapter 1) by describing what patterns are and how they help object-oriented design."
+    },
+    "a": {
+      "title": "Interfaces in C#",
+      "body": "Microsoft's C# guide calls an interface a contract: a class that implements it must provide every member it declares. A class can implement several interfaces but inherit from only one base class."
+    },
+    "b": {
+      "title": "Who passes the object in?",
+      "body": "Handing Checkout its notifier through the constructor is called constructor injection. The dependency injection built into .NET can do this wiring for you at start-up."
+    }
+  },
+  "quiz": {
+    "q": "Checkout depends on INotifier. What must change to send SMS instead of email?",
+    "a": "Checkout's Place method",
+    "b": "Only the line that creates Checkout and passes the notifier in",
+    "c": "Every class that implements INotifier",
+    "answer": "b",
+    "why": "Checkout only knows the contract, so the choice of class lives where the objects are put together."
+  }
+}

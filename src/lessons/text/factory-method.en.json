@@ -1,0 +1,81 @@
+{
+  "title": "Factory Method",
+  "body": "A report can be exported as PDF, CSV or JSON. Watch the shared export code ask a subclass which writer to create.",
+  "notice": "Export() never names a format. Only the small override of CreateWriter() knows which writer to make.",
+  "controls": {
+    "format": {
+      "label": "Export format",
+      "options": {
+        "pdf": "PDF",
+        "csv": "CSV",
+        "json": "JSON"
+      }
+    }
+  },
+  "steps": {
+    "ask": {
+      "short": "Ask",
+      "title": "The app wants a {{format}} report",
+      "body": "The app holds an Exporter and calls Export with the rows. It does not know, or care, how {{format}} files are written.",
+      "changed": "Request: {{format}}"
+    },
+    "export": {
+      "short": "Export",
+      "title": "Export() runs the shared steps",
+      "body": "Export lives in the base class and is the same for every format: get a writer, then write each row.",
+      "changed": "Export() called"
+    },
+    "create": {
+      "short": "Create",
+      "title": "CreateWriter(): the subclass decides",
+      "body": "Export calls CreateWriter, an abstract method. {{Name}}Exporter overrides it and returns a new {{Name}}Writer. That override is the factory method.",
+      "changed": "Writer made: {{Name}}Writer"
+    },
+    "write": {
+      "short": "Write",
+      "title": "Write every row",
+      "body": "The shared loop writes {{rows}} rows through the IWriter interface. It never needs to know which writer it has.",
+      "changed": "Rows written: {{rows}}"
+    },
+    "done": {
+      "short": "Done",
+      "title": "The {{format}} file is ready",
+      "body": "The app gets its file. Nothing in Export mentioned {{format}}.",
+      "changed": "File: report.{{ext}}"
+    },
+    "add": {
+      "short": "Add",
+      "title": "A new format: two new classes",
+      "body": "To support another format you add a writer and an exporter subclass that overrides CreateWriter. Export and every existing class stay as they are.",
+      "changed": "New classes: 2, edits: 0"
+    },
+    "why": {
+      "short": "Why",
+      "title": "Let subclasses choose the class",
+      "body": "The base class owns the steps; one overridable method owns the choice of object. Creating objects stays out of the shared logic.",
+      "changed": "Creation: in one method"
+    }
+  },
+  "deeper": {
+    "book": {
+      "title": "Subclasses decide",
+      "body": "Design Patterns covers Factory Method in its chapter on creational patterns (chapter 3), and its Abstract Factory entry notes that factories are often built from factory methods. Head First Design Patterns (chapter 4) moves from a simple factory to letting subclasses decide, defines the Factory Method pattern, and introduces the Dependency Inversion Principle."
+    },
+    "a": {
+      "title": "Simple factory or factory method?",
+      "body": "A simple factory is one object with a method that picks a class, often with a switch. A factory method is an overridable method, so each subclass makes its own choice."
+    },
+    "b": {
+      "title": "The same idea in .NET apps",
+      "body": "With dependency injection you often register which class to use instead of subclassing. The idea is the same: the code that uses an object does not choose its concrete class."
+    }
+  },
+  "quiz": {
+    "q": "In Factory Method, who decides which concrete writer is created?",
+    "a": "The app that calls Export",
+    "b": "A subclass that overrides CreateWriter",
+    "c": "The IWriter interface",
+    "answer": "b",
+    "why": "The base class calls CreateWriter; each subclass overrides it to return its own writer."
+  }
+}

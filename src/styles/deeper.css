@@ -1,0 +1,41 @@
+/* ---------- "Go deeper": notes, quiz, sources ---------- */
+.deeper { padding: 1rem 1.1rem 1.2rem; display: grid; gap: 1.3rem; }
+.deeper__heading { font-size: 1.15rem; letter-spacing: -0.005em; margin-bottom: 0.6rem; }
+.deeper__list { list-style: none; display: grid; gap: 0.9rem; }
+.deeper__list li { padding-inline-start: 0.9rem; border-inline-start: 4px solid var(--accent); }
+.deeper__list strong { display: block; margin-bottom: 0.15rem; }
+.deeper__list p { color: var(--ink-2); }
+.quiz__q { font-weight: 600; margin-bottom: 0.7rem; }
+.quiz__options { display: grid; gap: 0.55rem; }
+.quiz__option { display: flex; align-items: center; gap: 0.7rem; min-height: 48px; padding: 0.5rem 0.8rem; text-align: start; font: inherit; color: var(--ink); background: var(--paper-2); border: 1.5px solid var(--ink); border-radius: var(--radius-sm); cursor: pointer; transition: background var(--t-ui), opacity var(--t-ui), transform 120ms; }
+.quiz__option:disabled { cursor: default; }
+.quiz__letter { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border: 1.5px solid var(--ink); border-radius: 50%; font-weight: 700; font-family: var(--mono); background: var(--paper); }
+.quiz__mark { margin-inline-start: auto; font-weight: 800; }
+.quiz__option[data-state='right'] { background: var(--tag-mint); }
+.quiz__option[data-state='wrong'] { background: var(--tag-peach); }
+.quiz__option[data-state='dim'] { opacity: 0.55; }
+.quiz__result { margin-top: 0.8rem; padding: 0.7rem 0.9rem; border: 1.5px solid var(--ink); border-radius: var(--radius-sm); background: var(--tag-lilac); }
+.quiz__result[data-ok='true'] { background: var(--tag-mint); }
+.quiz__again { display: flex; margin-top: 0.6rem; min-height: 44px; }
+.sources { list-style: none; display: grid; gap: 0.3rem; }
+.sources a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  :where(:root[data-motion='full']) .deeper { animation: rise-in 480ms 340ms var(--ease) backwards; }
+  :where(:root[data-motion='full']) .deeper__list li { animation: deeper-in 420ms calc(420ms + var(--i) * 90ms) var(--ease) backwards; }
+  :where(:root[data-motion='full']) .quiz__option[data-state='right'] { animation: quiz-pop 360ms var(--ease); }
+  :where(:root[data-motion='full']) .quiz__option[data-state='wrong'] { animation: quiz-shake 360ms var(--ease); }
+  :where(:root[data-motion='full']) .quiz__result { animation: rise-in 320ms var(--ease) backwards; }
+  @media (hover: hover) { :where(:root[data-motion='full']) .quiz__option:not(:disabled):hover { background: var(--accent-soft); transform: translateX(3px); }}
+  :where(:root[data-motion='full']) .quiz__option:not(:disabled):active { transform: scale(0.98); }
+
+/* keyframes used by the motion rules above */
+@keyframes deeper-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes quiz-pop { 0% { transform: scale(0.97); } 50% { transform: scale(1.03); } 100% { transform: none; } }
+@keyframes quiz-shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+
+/* book references: title, authors and year, then the chapter */
+.sources--books a { align-items: flex-start; padding-block: 0.35rem; text-decoration: none; }
+.sources--books a > span:first-child { display: grid; gap: 0.1rem; }
+.book__title { font-style: normal; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.book__meta { font-size: 0.85rem; color: var(--ink-2); }
+.book__chapter { font-family: var(--mono); font-size: 0.8rem; color: var(--ink-2); }

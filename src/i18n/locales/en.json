@@ -1,0 +1,208 @@
+{
+  "app": {
+    "title": "Design Patterns",
+    "badge": "Interactive"
+  },
+  "nav": {
+    "lessons": "Lessons",
+    "close": "Close",
+    "done": "Completed",
+    "chapterLabel": "{{n}}. {{title}}",
+    "chapterNumber": "Chapter {{n}}",
+    "lessonOf": "Lesson {{n}} of {{total}}",
+    "overview": "Course overview",
+    "search": "Search lessons",
+    "noResults": "No lesson matches your search.",
+    "github": "Source code on GitHub"
+  },
+  "lang": {
+    "label": "Language"
+  },
+  "home": {
+    "eyebrow": "Interactive course",
+    "title": "Design patterns you can watch",
+    "sub": "Short, visual lessons on the classic design patterns, with C# code that lights up as each story plays. Change a choice and watch the design hold up, or break.",
+    "start": "Start with lesson 1",
+    "continue": "Continue: {{title}}",
+    "progress": "{{done}} of {{total}} lessons completed",
+    "chapterProgress": "{{done}} of {{total}} done"
+  },
+  "theme": {
+    "toDark": "Switch to dark theme",
+    "toLight": "Switch to light theme"
+  },
+  "lesson": {
+    "minutes": "{{n}} min",
+    "level": "Intermediate",
+    "steps": "{{n}} steps",
+    "notice": "Notice",
+    "notFound": "That lesson doesn't exist.",
+    "goHome": "Back to the course overview"
+  },
+  "controls": {
+    "play": "Play",
+    "pause": "Pause",
+    "reset": "Start over",
+    "motion": "Animations",
+    "back": "Back",
+    "next": "Next: {{title}}",
+    "nextLesson": "Next lesson: {{title}}",
+    "finished": "That's all for now",
+    "on": "On",
+    "off": "Off"
+  },
+  "stepper": {
+    "heading": "In this lesson",
+    "position": "Step {{n}} of {{total}}",
+    "whatChanged": "What changed",
+    "stepLabel": "Step {{n}}: {{title}}"
+  },
+  "scene": {
+    "route": "Isometric map of a path: each block is a step or an object, and a marker shows what moves along it.",
+    "fleet": "Isometric map of one object connected to several others, with lanes showing which ones it uses.",
+    "sequence": "Diagram of objects or threads, with arrows showing the calls they make to each other.",
+    "stack": "Stack of slabs, one per layer.",
+    "chart": "Chart of a measurement against load."
+  },
+  "chart": {
+    "load": "Load (% of capacity)",
+    "latency": "Response time (ms)"
+  },
+  "metrics": {
+    "implementations": "Implementations",
+    "checkoutEdits": "Edits to Checkout",
+    "testSends": "Real messages from tests",
+    "features": "Features",
+    "classes": "Classes to write",
+    "rowsWritten": "Rows written",
+    "newClasses": "New classes",
+    "existingEdits": "Edits to old code",
+    "partsMade": "Parts made",
+    "mismatched": "Mismatched parts",
+    "editsToSwitch": "Edits to switch",
+    "parts": "Parts added",
+    "reports": "Reports built",
+    "ctorNulls": "Nulls avoided",
+    "fullSetups": "Full set-ups",
+    "clones": "Clones",
+    "protoBuffs": "Buffs on the prototype",
+    "instances": "Instances",
+    "callers": "Callers"
+  },
+  "units": {
+    "none": "—",
+    "count": "{{n}}",
+    "num": "{{s}}",
+    "s": "{{n}} s",
+    "ms": "{{n}} ms",
+    "min": "{{n}} min",
+    "h": "{{n}} h",
+    "pct": "{{n}}%",
+    "x": "{{n}}×",
+    "B": "{{n}} B",
+    "MB": "{{n}} MB",
+    "rps": "{{n}} req/s"
+  },
+  "legend": {
+    "running": "busy",
+    "ok": "ok",
+    "fail": "failing",
+    "skipped": "skipped"
+  },
+  "tags": {
+    "trigger": "Start",
+    "build": "Step",
+    "test": "Check",
+    "deploy": "Change",
+    "problem": "Problem",
+    "idea": "Idea",
+    "result": "Result"
+  },
+  "nodes": {
+    "checkout": "Checkout",
+    "email": "Email",
+    "sms": "SMS",
+    "push": "Push",
+    "fake": "Test fake",
+    "drone": "Drone",
+    "camera": "Camera",
+    "gps": "GPS",
+    "speaker": "Speaker",
+    "light": "Light",
+    "thermal": "Thermal camera",
+    "app": "App",
+    "exporter": "Exporter",
+    "writer": "Writer",
+    "kit": "Level kit",
+    "level": "Level",
+    "ground": "Ground",
+    "tree": "Tree",
+    "enemy": "Enemy",
+    "builder": "Builder",
+    "title": "Title",
+    "table": "Table",
+    "chart": "Chart",
+    "summary": "Summary",
+    "report": "Report",
+    "spawner": "Spawner",
+    "proto": "Prototype",
+    "clone": "Clone",
+    "threadA": "Thread A",
+    "settings": "Settings",
+    "threadB": "Thread B"
+  },
+  "chips": {
+    "code": "{{s}}",
+    "knows": "knows {{name}}",
+    "cannotUse": "can't plug in",
+    "classes": "classes: {{n}}",
+    "pluggedIn": "plugged in",
+    "bakedIn": "baked into a class",
+    "swapped": "swapped live",
+    "fixedAtBuild": "fixed when built",
+    "wants": "wants {{s}}",
+    "notYet": "not made yet",
+    "newEverywhere": "new everywhere",
+    "parts": "parts: {{n}}",
+    "buffs": "buffs: {{n}}",
+    "sharesList": "shares the list",
+    "ownList": "own list",
+    "sees": "theme: {{theme}}",
+    "instances": "instances: {{n}}"
+  },
+  "chapters": {
+    "why": {
+      "title": "Why patterns",
+      "blurb": "Two ideas every pattern builds on: depend on an interface, and build behaviour from parts instead of subclasses."
+    },
+    "creating": {
+      "title": "Creating objects",
+      "blurb": "Five ways to create objects without tying your code to concrete classes: factory method, abstract factory, builder, prototype and singleton."
+    }
+  },
+  "deeper": {
+    "heading": "Go deeper",
+    "books": "Based on these books",
+    "chapter": "Chapter {{n}}:",
+    "sources": "Check it online",
+    "newTab": "opens in a new tab",
+    "appendix": "Appendix {{n}}:"
+  },
+  "quiz": {
+    "heading": "Check yourself",
+    "correct": "Correct!",
+    "wrong": "Not quite.",
+    "again": "Try again"
+  },
+  "footer": {
+    "openSource": "Free and open source.",
+    "license": "MIT License",
+    "source": "Source code on GitHub"
+  },
+  "code": {
+    "heading": "Code ({{lang}})",
+    "hint": "Highlighted lines follow the story.",
+    "label": "{{lang}} code for this lesson",
+    "lines": "Highlighted lines: {{list}}"
+  }
+}

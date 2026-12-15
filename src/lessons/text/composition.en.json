@@ -1,0 +1,95 @@
+{
+  "title": "Prefer composition over inheritance",
+  "body": "A drone can carry a camera, GPS, a speaker or a light, in any mix. Build every mix with subclasses, then with parts, and count the classes.",
+  "notice": "Subclasses double with every feature: 2, 4, 8, 16. Parts grow by one each time. And only parts can be swapped while the drone flies.",
+  "controls": {
+    "approach": {
+      "label": "How features are added",
+      "options": {
+        "inherit": "A subclass for every mix",
+        "compose": "Plug in parts"
+      }
+    },
+    "features": {
+      "label": "Features"
+    }
+  },
+  "steps": {
+    "start": {
+      "short": "Start",
+      "title": "A plain drone",
+      "body": "One class, Drone, that flies. Now customers want extras, in any combination.",
+      "changed": "Classes to write: {{classes}}"
+    },
+    "addInherit": {
+      "short": "Add",
+      "title": "Add {{feature}}: twins for everyone",
+      "body": "Every class so far needs a twin that also has {{feature}}, so the count doubles to {{classes}}. Each mix is its own class.",
+      "changed": "Classes to write: {{classes}}"
+    },
+    "addCompose": {
+      "short": "Add",
+      "title": "Add {{feature}}: one new part",
+      "body": "{{feature}} becomes one small class that implements IPart. The drone keeps a list of parts and takes it with Add. That makes {{classes}} classes.",
+      "changed": "Classes to write: {{classes}}"
+    },
+    "tallyInherit": {
+      "short": "Count",
+      "title": "{{features}} features, {{classes}} classes",
+      "body": "Every possible mix needs its own subclass: 2 to the power of {{features}}. Plugging in parts would need {{other}}.",
+      "changed": "Subclasses: {{classes}} · parts: {{other}}"
+    },
+    "tallyCompose": {
+      "short": "Count",
+      "title": "{{features}} features, {{classes}} classes",
+      "body": "One class per part, plus Drone and IPart. A subclass for every mix would need {{other}}.",
+      "changed": "Parts: {{classes}} · subclasses: {{other}}"
+    },
+    "swapInherit": {
+      "short": "Swap",
+      "title": "Change the camera in flight? Not possible",
+      "body": "A CameraDrone stays a camera drone for its whole life: its class is fixed when it is created. A thermal camera means yet another class, and a new drone.",
+      "changed": "Camera: fixed when built"
+    },
+    "swapCompose": {
+      "short": "Swap",
+      "title": "Swap the camera in flight",
+      "body": "Swap replaces one part in the list while the drone is running. The camera becomes a thermal camera, which is just another IPart.",
+      "changed": "Camera → thermal camera"
+    },
+    "whyInherit": {
+      "short": "Why",
+      "title": "Inheritance is decided once",
+      "body": "A subclass fixes behaviour when the code is written. That suits a true \"is a\" relationship, not a mix of optional features.",
+      "changed": "Behaviour: fixed when built"
+    },
+    "whyCompose": {
+      "short": "Why",
+      "title": "Has-a beats is-a here",
+      "body": "The drone has parts instead of being one of many subclasses. A new feature is a new part, and parts can change while the program runs.",
+      "changed": "Behaviour: set while running"
+    }
+  },
+  "deeper": {
+    "book": {
+      "title": "HAS-A can beat IS-A",
+      "body": "Head First Design Patterns (chapter 1) has a section titled \"HAS-A can be better than IS-A\": instead of piling up subclasses, an object is given behaviour objects, which can even be changed while the program runs. Design Patterns begins (chapter 1) by describing what patterns are and how they help object-oriented design."
+    },
+    "a": {
+      "title": "When inheritance is right",
+      "body": "Inheritance still fits a real \"is a\" relationship with shared code. The trouble starts when subclasses are used to combine independent options, because the combinations multiply."
+    },
+    "b": {
+      "title": "Records keep parts small",
+      "body": "The parts here are C# records: one line each, with value equality built in. Any small class that implements IPart would do the same job."
+    }
+  },
+  "quiz": {
+    "q": "Four independent features can each be on or off. How many subclasses cover every mix, counting the plain one?",
+    "a": "4",
+    "b": "8",
+    "c": "16",
+    "answer": "c",
+    "why": "Each feature doubles the mixes: 2 × 2 × 2 × 2 = 16. With parts you write one class per feature instead."
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "title": "Abstract Factory",
+  "body": "A game level needs ground, a tree and an enemy that belong together. See how a kit keeps the family matched, and what happens without one.",
+  "notice": "With a kit, a level can't mix snow and desert parts, and switching theme is one choice. Without it, every new is a chance to mismatch.",
+  "controls": {
+    "kit": {
+      "label": "Level theme",
+      "options": {
+        "snow": "Snow",
+        "desert": "Desert"
+      }
+    },
+    "useKit": {
+      "label": "Use a level kit (abstract factory)"
+    }
+  },
+  "steps": {
+    "level": {
+      "short": "Level",
+      "title": "Build a level: {{kit}}",
+      "body": "The level needs ground, a tree and an enemy, and all three must come from the same theme.",
+      "changed": "Theme: {{kit}}"
+    },
+    "pick": {
+      "short": "Kit",
+      "title": "One kit for the whole family",
+      "body": "ILevelKit has one create method per part. The game picks {{Kit}}Kit once and gives it to the level.",
+      "changed": "Kit: {{Kit}}Kit"
+    },
+    "ground": {
+      "short": "Ground",
+      "title": "Ground: {{ground}}",
+      "body": "The level asks the kit for ground and gets {{ground}}. It only ever sees IGround.",
+      "changed": "Parts made: 1"
+    },
+    "tree": {
+      "short": "Tree",
+      "title": "Tree: {{tree}}",
+      "body": "Same kit, so the tree matches: {{tree}}.",
+      "changed": "Parts made: 2"
+    },
+    "enemy": {
+      "short": "Enemy",
+      "title": "Enemy: {{enemy}}",
+      "body": "The third part comes from the same kit. A mixed family cannot happen, because one object makes all three.",
+      "changed": "Mismatched parts: 0"
+    },
+    "swap": {
+      "short": "Switch",
+      "title": "Switch the theme to {{other}}",
+      "body": "Hand the level a different kit and all three parts change together. The level's code stays exactly the same.",
+      "changed": "Edits to switch: 1"
+    },
+    "why": {
+      "short": "Why",
+      "title": "Families travel together",
+      "body": "An abstract factory is one interface for creating a family of related objects, so the code that uses them never names a concrete class.",
+      "changed": "Concrete classes named: 0"
+    },
+    "noKit": {
+      "short": "new",
+      "title": "Every part is made with new",
+      "body": "Without a kit, the level writes each class name itself: new {{ground}}, new {{tree}}, and so on.",
+      "changed": "Choices made in: 3 places"
+    },
+    "groundNew": {
+      "short": "Ground",
+      "title": "Ground: {{ground}}",
+      "body": "Right for this theme.",
+      "changed": "Parts made: 1"
+    },
+    "treeNew": {
+      "short": "Tree",
+      "title": "Tree: {{tree}}",
+      "body": "Still right.",
+      "changed": "Parts made: 2"
+    },
+    "mismatch": {
+      "short": "Enemy",
+      "title": "Enemy: {{stray}}?!",
+      "body": "Someone copied the enemy line from the other level. Nothing stopped {{stray}} turning up here: to the compiler it is just another IEnemy.",
+      "changed": "Mismatched parts: 1"
+    },
+    "swapHard": {
+      "short": "Switch",
+      "title": "Switching theme means three edits",
+      "body": "To switch the level to {{other}}, you must find and change every new. Miss one and the mix is wrong again.",
+      "changed": "Edits to switch: 3"
+    },
+    "whyNew": {
+      "short": "Why",
+      "title": "Scattered choices drift apart",
+      "body": "When related objects are created in many places, nothing keeps them consistent. A kit puts the choice in one object.",
+      "changed": "Mismatched parts: 1"
+    }
+  },
+  "deeper": {
+    "book": {
+      "title": "Families of objects",
+      "body": "Design Patterns (chapter 3) presents Abstract Factory as a way to create whole families of related objects through one interface, without the code naming their concrete classes; it also calls the pattern Kit. It adds that a concrete factory is often a singleton and can be built from factory methods or from prototypes. Head First Design Patterns (chapter 4) builds families with an abstract factory, then compares it with Factory Method."
+    },
+    "a": {
+      "title": "A new kind of part is the hard case",
+      "body": "A new theme is easy: one more kit class. A new kind of part, say water, is harder, because the interface and every kit must change."
+    },
+    "b": {
+      "title": "Factory methods inside",
+      "body": "Each Create method in a kit is a small factory method. Abstract Factory groups several of them so that they always agree."
+    }
+  },
+  "quiz": {
+    "q": "What does an abstract factory guarantee?",
+    "a": "Only one object of each class exists",
+    "b": "Objects that belong together are created together",
+    "c": "Objects are copied instead of created",
+    "answer": "b",
+    "why": "One kit creates the whole family, so parts from different themes can't be mixed by accident."
+  }
+}

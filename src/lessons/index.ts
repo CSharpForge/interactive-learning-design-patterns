@@ -1,0 +1,21 @@
+import type { Chapter, Lesson } from '../story/types'
+import { composition, programToInterface } from './basics'
+import { abstractFactory, builder, factoryMethod, prototype, singleton } from './creating'
+
+export { TOPIC } from './topic'
+
+/** Numbering is permanent (progress is saved by lesson number): new chapters only go at the end. */
+export const chapters: Chapter[] = [
+  { id: 'why', lessons: [programToInterface, composition] },
+  { id: 'creating', lessons: [factoryMethod, abstractFactory, builder, prototype, singleton] },
+]
+
+export interface NumberedLesson extends Lesson {
+  number: number
+  chapterId: string
+}
+
+/** All lessons in reading order, numbered from 1. */
+export const lessons: NumberedLesson[] = chapters
+  .flatMap((c) => c.lessons.map((l) => ({ ...l, chapterId: c.id })))
+  .map((l, i) => ({ ...l, number: i + 1 }))
