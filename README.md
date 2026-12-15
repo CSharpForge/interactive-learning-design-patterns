@@ -24,16 +24,26 @@ hold up, or break.
 6. Prototype
 7. Singleton
 
-Structural and behavioural patterns follow in later releases.
+**3. Composing objects**
+
+8. Adapter
+9. Bridge
+10. Composite
+11. Decorator
+12. Facade
+13. Flyweight
+14. Proxy
+
+Behavioural patterns (lessons 15-25) follow in a later release.
 
 ![Course overview](docs/screenshot-overview.png)
 
 ## Based on books
 
-Every lesson is based on a chapter of *Design Patterns: Elements of Reusable Object-Oriented
+Every lesson is based on chapters of *Design Patterns: Elements of Reusable Object-Oriented
 Software* (Gamma, Helm, Johnson, Vlissides) and *Head First Design Patterns* (Freeman, Robson,
 2nd edition), described in our own words, plus at most one official web page to check it
-(see `src/lessons/sources.ts`).
+(see `src/lessons/sources.ts`). Facade and Flyweight cite Head First only.
 
 ## Stack
 

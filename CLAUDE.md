@@ -19,7 +19,10 @@ one topic, short visual lessons, original content). Only app-specific notes live
   with `?raw`), and each step may set `lines` (1-based) to light up. Find line numbers with `lineNos()` in
   `helpers.ts`, never hard-code them. Tests check every highlighted line exists.
 - `npm run check:cs` compiles every snippet with the .NET 10 SDK (warnings as errors). Run it after editing a snippet.
-- Scenes used: `SequenceScene` (calls between objects), `FleetScene` (one object and its parts), `RouteScene` (builder steps).
+- Scenes used: `SequenceScene` (calls between objects), `FleetScene` (one object and its parts), `RouteScene` (builder steps),
+  `StackScene` (Decorator streams), `TreeScene` (Composite; new in wave 2, synced to the other apps but cicd).
+- Arabic code chips: `chips.code` in `ar.json` wraps the code in U+2066 ... U+2069 (left-to-right isolate) so `Size()` does not
+  render as `()Size`. Keep it when adding RTL locales.
 - Adding a lesson: write its story in `src/lessons/<chapter>.ts`, register it in `src/lessons/index.ts`,
   add `lessons/text/<id>.en.json` and `.ar.json`. `npm test` tells you exactly which keys are missing.
 - Lint is ESLint on purpose: `oxlint` crashes on CPUs without AVX2. TypeScript is pinned to 6.0.x
