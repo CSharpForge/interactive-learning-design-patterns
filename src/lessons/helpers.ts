@@ -1,4 +1,4 @@
-import type { Chip, FleetServer, FleetState, Hue, Metric, RouteState, SeqActor, SeqMessage, SequenceState, Status, Unit } from '../story/types'
+import type { Chip, FleetServer, FleetState, Hue, Metric, RouteState, SeqActor, SeqMessage, SequenceState, StackState, Status, TreeState, Unit } from '../story/types'
 
 export const m = (id: string, n: number | null, unit: Unit, state: Status = 'idle'): Metric => ({ id, n, unit, state })
 export const chip = (key: string, params?: Chip['params']): Chip => ({ key, params })
@@ -43,6 +43,46 @@ const STYLE: Record<string, { icon: string; hue: Hue }> = {
   threadA: { icon: 'cpu', hue: 'sky' },
   settings: { icon: 'lock', hue: 'butter' },
   threadB: { icon: 'cpu', hue: 'mint' },
+  // lesson 8
+  adapter: { icon: 'build', hue: 'mint' },
+  legacy: { icon: 'server', hue: 'peach' },
+  // lesson 9
+  shapes: { icon: 'build', hue: 'violet' },
+  svg: { icon: 'globe', hue: 'sky' },
+  canvas: { icon: 'tv', hue: 'mint' },
+  print: { icon: 'doc', hue: 'butter' },
+  // lesson 10
+  drive: { icon: 'cache', hue: 'violet' },
+  docs: { icon: 'inbox', hue: 'sky' },
+  report1: { icon: 'doc', hue: 'butter' },
+  notes: { icon: 'doc', hue: 'butter' },
+  photos: { icon: 'inbox', hue: 'mint' },
+  cat: { icon: 'camera', hue: 'peach' },
+  readme: { icon: 'doc', hue: 'butter' },
+  shortcut: { icon: 'flag', hue: 'peach' },
+  // lesson 11 (stack layers use the hue only)
+  yourCode: { icon: 'terminal', hue: 'violet' },
+  gzip: { icon: 'build', hue: 'butter' },
+  crypto: { icon: 'lock', hue: 'mint' },
+  file: { icon: 'doc', hue: 'sky' },
+  // lesson 12
+  facade: { icon: 'build', hue: 'violet' },
+  screens: { icon: 'laptop', hue: 'violet' },
+  inventory: { icon: 'cache', hue: 'sky' },
+  payments: { icon: 'card', hue: 'butter' },
+  shipping: { icon: 'deploy', hue: 'mint' },
+  mailer: { icon: 'mail', hue: 'peach' },
+  // lesson 13
+  kinds: { icon: 'build', hue: 'mint' },
+  disk: { icon: 'cache', hue: 'violet' },
+  t1: { icon: 'flag', hue: 'mint' },
+  t2: { icon: 'flag', hue: 'mint' },
+  t3: { icon: 'flag', hue: 'mint' },
+  t4: { icon: 'flag', hue: 'mint' },
+  // lesson 14
+  dashboard: { icon: 'tv', hue: 'violet' },
+  proxy: { icon: 'lock', hue: 'butter' },
+  store: { icon: 'cache', hue: 'sky' },
 }
 
 /** A route scene: node ids in order, a status per node, where the marker is, and what it carries. */
@@ -97,4 +137,20 @@ export function rename(source: string, map: Record<string, string>): string {
   if (!keys.length) return source
   const re = new RegExp(keys.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g')
   return source.replace(re, (k) => map[k])
+}
+
+/** A tree scene from `[id, parent]` pairs in display order, with statuses and chips per node id. */
+export function tree(pairs: [string, string | null][], st: Record<string, Status>, chips: Record<string, Chip | undefined> = {}): TreeState {
+  return { kind: 'tree', nodes: pairs.map(([id, parent]) => ({ id, parent, ...STYLE[id], status: st[id] ?? 'idle', chip: chips[id] })) }
+}
+
+/** A stack scene: layer ids from the top, with statuses and chips per layer. */
+export function stack(ids: string[], st: Record<string, Status>, chips: Record<string, Chip | undefined> = {}): StackState {
+  return { kind: 'stack', layers: ids.map((id) => ({ id, hue: STYLE[id].hue, status: st[id] ?? 'idle', chip: chips[id] })) }
+}
+
+/** The source without the lines whose (1-based) numbers are listed. */
+export function dropLines(source: string, drop: number[]): string {
+  const gone = new Set(drop)
+  return source.split('\n').filter((_, i) => !gone.has(i + 1)).join('\n')
 }

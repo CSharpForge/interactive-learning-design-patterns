@@ -12,7 +12,9 @@ one topic, short visual lessons, original content). Only app-specific notes live
      (approach select + features slider).
   2. Creating objects (3-7): Factory Method (format), Abstract Factory (kit + kit toggle), Builder (3 toggles),
      Prototype (shallow/deep), Singleton (thread-safe toggle).
-  3. Wave 2: structural (8-14). Wave 3: behavioural (15-25). A `tree` scene (composites, decorators) is planned for wave 2.
+  3. Composing objects (8-14, wave 2): Adapter, Bridge, Composite (new `tree` scene), Decorator (stack of streams),
+     Facade, Flyweight, Proxy. Facade and Flyweight cite Head First only (their GoF chapter could not be verified).
+  4. Wave 3: behavioural (15-25).
 - Code panel: every lesson has `code: { lang: 'C#', source(params) }` (snippets in `src/lessons/code/*.cs`, imported
   with `?raw`), and each step may set `lines` (1-based) to light up. Find line numbers with `lineNos()` in
   `helpers.ts`, never hard-code them. Tests check every highlighted line exists.

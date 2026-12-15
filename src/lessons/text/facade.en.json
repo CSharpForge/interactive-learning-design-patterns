@@ -1,0 +1,103 @@
+{
+  "title": "Facade",
+  "body": "Placing an order takes four services: stock, payment, shipping and email. Let every screen call all four, or put one simple front door in front of them.",
+  "notice": "With a facade each screen makes one call and knows one class. When shipping changes, only the facade is edited, not every screen.",
+  "controls": {
+    "useFacade": {
+      "label": "Use a facade"
+    },
+    "screens": {
+      "label": "Order screens"
+    }
+  },
+  "steps": {
+    "need": {
+      "short": "Need",
+      "title": "Four services for one order",
+      "body": "An order must reserve the stock, charge the card, book the courier and send a confirmation, in that order.",
+      "changed": "Services involved: 4"
+    },
+    "wrap": {
+      "short": "Facade",
+      "title": "One class, one simple method",
+      "body": "OrderFacade holds the four services and offers PlaceOrder(order). The order of the four steps is written once, here.",
+      "changed": "New class: OrderFacade"
+    },
+    "call": {
+      "short": "Call",
+      "title": "A screen calls PlaceOrder",
+      "body": "The screen makes one call. The facade passes it on to the four services in the right order.",
+      "changed": "Calls per order: 1"
+    },
+    "done": {
+      "short": "Done",
+      "title": "The order is placed",
+      "body": "Stock reserved, card charged, courier booked, email sent.",
+      "changed": "Order: placed"
+    },
+    "change": {
+      "short": "Change",
+      "title": "Shipping changes its method",
+      "body": "Booking a courier now needs a delivery date. Only the line inside PlaceOrder changes.",
+      "changed": "Screens to edit: 0 of {{screens}}"
+    },
+    "still": {
+      "short": "Still there",
+      "title": "The services are still there",
+      "body": "The facade hides nothing for good. A screen that needs something special can still use a service directly.",
+      "changed": "Services: unchanged"
+    },
+    "why": {
+      "short": "Why",
+      "title": "A simple front for a busy back",
+      "body": "A facade gives one easy interface to a set of classes, so the code using them knows less and changes less.",
+      "changed": "Classes a screen knows: 1"
+    },
+    "direct": {
+      "short": "Direct",
+      "title": "Every screen knows every service",
+      "body": "Each of the {{screens}} order screens takes all four services and calls them itself.",
+      "changed": "Classes a screen knows: 4"
+    },
+    "calls": {
+      "short": "Calls",
+      "title": "Four calls, in the right order",
+      "body": "Every screen repeats the same four calls and must keep them in the same order.",
+      "changed": "Calls per order: 4"
+    },
+    "changeHard": {
+      "short": "Change",
+      "title": "Shipping changes: edit every screen",
+      "body": "Booking a courier now needs a delivery date, so all {{screens}} screens must be found and changed. Miss one and its orders break.",
+      "changed": "Screens to edit: {{screens}}"
+    },
+    "whyHard": {
+      "short": "Why",
+      "title": "The steps were copied everywhere",
+      "body": "When every caller knows the whole subsystem, every change in it ripples out to every caller.",
+      "changed": "Classes a screen knows: 4"
+    }
+  },
+  "deeper": {
+    "book": {
+      "title": "One easy door",
+      "body": "Head First Design Patterns (chapter 7) first watches a movie the hard way, switching on every device by hand, then puts a facade in front of the home theater and defines the pattern. The same chapter ends with the Principle of Least Knowledge, about keeping the number of classes an object talks to small."
+    },
+    "a": {
+      "title": "Facade or adapter?",
+      "body": "An adapter changes an interface so that it fits what a client expects. A facade makes a new, simpler interface over several classes. One translates; the other simplifies."
+    },
+    "b": {
+      "title": "A facade is not a god class",
+      "body": "Keep a facade thin: it only calls the services in order. If business rules start piling up inside it, they probably belong in one of the services."
+    }
+  },
+  "quiz": {
+    "q": "Shipping changes how couriers are booked. With a facade, what must change?",
+    "a": "Every order screen",
+    "b": "The facade only",
+    "c": "Nothing at all",
+    "answer": "b",
+    "why": "Only the facade calls the shipping service, so it is the one place to update."
+  }
+}

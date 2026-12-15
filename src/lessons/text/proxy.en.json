@@ -1,0 +1,105 @@
+{
+  "title": "Proxy",
+  "body": "A dashboard reads reports through IReports. Put a stand-in with the same interface in front of the real store, and choose what it does: cache, check access, or open the store late.",
+  "notice": "The dashboard code is the same in every case. The proxy has the same interface as the store, so it can add control without the caller knowing.",
+  "controls": {
+    "kind": {
+      "label": "The proxy",
+      "options": {
+        "cache": "Caches answers",
+        "access": "Checks access",
+        "lazy": "Opens the store on first use"
+      }
+    }
+  },
+  "steps": {
+    "setup": {
+      "short": "Setup",
+      "title": "A stand-in with the same interface",
+      "body": "The dashboard asks an IReports for reports. It is handed a proxy that implements IReports and holds the real store.",
+      "changed": "Dashboard knows: IReports"
+    },
+    "first": {
+      "short": "First",
+      "title": "First request: ask the store",
+      "body": "Report 7 is not in the cache, so the proxy asks the store, which takes about {{storeMs}} ms, and keeps the answer.",
+      "changed": "Calls to the store: 1"
+    },
+    "second": {
+      "short": "Again",
+      "title": "Same request: answered at once",
+      "body": "Report 7 is asked for again. The proxy answers from its cache, and the store is not called.",
+      "changed": "Calls to the store: still 1"
+    },
+    "stale": {
+      "short": "Stale",
+      "title": "The data changes behind the cache",
+      "body": "If report 7 changes in the store, this proxy keeps returning the old copy. A real cache needs a rule for when an answer expires.",
+      "changed": "Risk: stale answers"
+    },
+    "allowed": {
+      "short": "Allowed",
+      "title": "Allowed: passed on",
+      "body": "The user may read reports, so the proxy passes the call to the store.",
+      "changed": "Calls to the store: 1"
+    },
+    "denied": {
+      "short": "Denied",
+      "title": "Not allowed: stopped at the door",
+      "body": "A user without the right asks for report 9. The proxy refuses, and the store is never called.",
+      "changed": "Refused: 1"
+    },
+    "one": {
+      "short": "One place",
+      "title": "The rule lives in one place",
+      "body": "The store does not know about permissions, and neither does the dashboard. The check sits in the proxy alone.",
+      "changed": "Places with the access check: 1"
+    },
+    "start": {
+      "short": "Start",
+      "title": "Nothing opened yet",
+      "body": "Opening the store is slow, about {{openMs}} ms. The proxy is created at once and opens nothing until it is used.",
+      "changed": "Start-up wait: 0 ms"
+    },
+    "firstUse": {
+      "short": "First use",
+      "title": "First request opens the store",
+      "body": "The first call opens the store, then asks it. Only this call pays the cost of opening.",
+      "changed": "Wait: about {{openMs}} + {{storeMs}} ms"
+    },
+    "again": {
+      "short": "Again",
+      "title": "Later requests go straight through",
+      "body": "The store is open now, so the next request only costs the report itself.",
+      "changed": "Wait: about {{storeMs}} ms"
+    },
+    "why": {
+      "short": "Why",
+      "title": "Control access, keep the interface",
+      "body": "A proxy stands in for another object with the same interface, so it can add a cache, a check or a delay without the caller changing.",
+      "changed": "Changes to the dashboard: 0"
+    }
+  },
+  "deeper": {
+    "book": {
+      "title": "A stand-in for another object",
+      "body": "Design Patterns covers Proxy in its chapter on structural patterns (chapter 4); its Adapter entry describes a proxy as a stand-in for another object that does not change its interface. Head First Design Patterns (chapter 11) builds a remote proxy, defines the pattern, then adds a virtual proxy and a protection proxy, and ends with a tour of other kinds of proxy."
+    },
+    "a": {
+      "title": "Proxy or decorator?",
+      "body": "Both wrap an object and keep its interface. A decorator adds behaviour you choose to stack; a proxy controls access to the object it stands in for, and often decides when, or whether, it is reached at all."
+    },
+    "b": {
+      "title": "Proxies you already use",
+      "body": "Lazy<T> in .NET delays creating an object until its first use. Many ORMs also hand out proxy objects that load related data only when you touch it."
+    }
+  },
+  "quiz": {
+    "q": "What makes a proxy hard for the dashboard to notice?",
+    "a": "It runs on another thread",
+    "b": "It has the same interface as the real object",
+    "c": "It is created by the store",
+    "answer": "b",
+    "why": "The dashboard only knows IReports. The proxy implements IReports too, so it can be swapped in without changing the dashboard."
+  }
+}

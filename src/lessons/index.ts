@@ -1,6 +1,7 @@
 import type { Chapter, Lesson } from '../story/types'
 import { composition, programToInterface } from './basics'
 import { abstractFactory, builder, factoryMethod, prototype, singleton } from './creating'
+import { adapter, bridge, composite, decorator, facade, flyweight, proxy } from './composing'
 
 export { TOPIC } from './topic'
 
@@ -8,6 +9,7 @@ export { TOPIC } from './topic'
 export const chapters: Chapter[] = [
   { id: 'why', lessons: [programToInterface, composition] },
   { id: 'creating', lessons: [factoryMethod, abstractFactory, builder, prototype, singleton] },
+  { id: 'composing', lessons: [adapter, bridge, composite, decorator, facade, flyweight, proxy] },
 ]
 
 export interface NumberedLesson extends Lesson {

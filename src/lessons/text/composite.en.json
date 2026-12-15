@@ -1,0 +1,108 @@
+{
+  "title": "Composite",
+  "body": "Files sit in folders, folders sit in folders. Ask anything on the drive for its size, and see whether the code that asks has to care what it is holding.",
+  "notice": "With Composite, the explorer makes one call and never checks whether it holds a file or a whole tree. A new kind of item needs no change to the explorer.",
+  "controls": {
+    "ask": {
+      "label": "Ask the size of",
+      "options": {
+        "file": "One file",
+        "folder": "A folder",
+        "drive": "The whole drive"
+      }
+    },
+    "useComposite": {
+      "label": "Files and folders share one interface"
+    }
+  },
+  "steps": {
+    "ask": {
+      "short": "Ask",
+      "title": "How big is {{target}}?",
+      "body": "The explorer needs the size of {{target}}. Watch how much it has to know to get it.",
+      "changed": "Asked: {{target}}"
+    },
+    "leaf": {
+      "short": "File",
+      "title": "A file answers for itself",
+      "body": "{{target}} is a file, so Size() just returns its own size. The explorer called the same method it would call on a folder.",
+      "changed": "Items asked: 1"
+    },
+    "leafCheck": {
+      "short": "Check",
+      "title": "Check the type first",
+      "body": "SizeOf looks at what it was given. It is a FileItem, so it reads the Kb property.",
+      "changed": "Items asked: 1"
+    },
+    "check": {
+      "short": "Check",
+      "title": "The explorer checks every type",
+      "body": "SizeOf has to look at each item: a FileItem has a size, a Folder has items to walk. The explorer carries the whole tree logic.",
+      "changed": "Types the explorer knows: 2"
+    },
+    "down": {
+      "short": "Down",
+      "title": "The question travels down",
+      "body": "A folder's size is the sum of its items, so the same question goes to every item inside {{target}}. The {{files}} files answer with their own sizes.",
+      "changed": "Items asked: {{calls}}"
+    },
+    "up": {
+      "short": "Up",
+      "title": "The answers add up on the way back",
+      "body": "Each folder adds up the answers of its items and passes the sum to its parent.",
+      "changed": "Folder sizes filled in"
+    },
+    "answer": {
+      "short": "Answer",
+      "title": "{{target}}: {{total}} KB",
+      "body": "{{calls}} items were asked, and the explorer got one number back.",
+      "changed": "Total size: {{total}} KB"
+    },
+    "add": {
+      "short": "Add",
+      "title": "A new kind of item: Shortcut",
+      "body": "Shortcut implements IItem and answers Size() itself. It drops into Docs and every size still works. The explorer was not touched.",
+      "changed": "Edits to Explorer: 0"
+    },
+    "why": {
+      "short": "Why",
+      "title": "One interface for one and many",
+      "body": "A composite lets a group be treated just like a single item, so code that walks trees stops caring which one it holds.",
+      "changed": "Explorer knows: IItem only"
+    },
+    "addHard": {
+      "short": "Add",
+      "title": "A Shortcut breaks SizeOf",
+      "body": "SizeOf does not know Shortcut, so it throws, and the whole Docs folder fails with it. The explorer, and every other piece of code that walks the tree, must be edited.",
+      "changed": "Edits to Explorer: 1"
+    },
+    "whyHard": {
+      "short": "Why",
+      "title": "The tree logic lives in the wrong place",
+      "body": "When callers have to tell leaves from groups, every caller repeats that check. Moving Size() into the items themselves is what Composite does.",
+      "changed": "Explorer knows: every type"
+    }
+  },
+  "deeper": {
+    "book": {
+      "title": "Part-whole trees",
+      "body": "Design Patterns covers Composite in its chapter on structural patterns (chapter 4); its Chain of Responsibility entry adds that the two are often used together, with a parent acting as the next handler. Head First Design Patterns (chapter 9) pairs Composite with Iterator: it defines the Composite pattern and uses it to model menus that contain other menus."
+    },
+    "a": {
+      "title": "Where do Add and Remove go?",
+      "body": "Here only Folder has Add, so you cannot add to a file by mistake. Putting Add on the shared interface treats every item the same, but then files need an Add that refuses. It is a known trade-off between safety and uniformity."
+    },
+    "b": {
+      "title": "Trees you already use",
+      "body": "UI layouts, menus, syntax trees and organisation charts are all part-whole trees. Whenever code walks one with an if per node type, Composite is worth a look."
+    }
+  },
+  "quiz": {
+    "q": "With Composite, what does the explorer need to know about an item to get its size?",
+    "a": "Whether it is a file or a folder",
+    "b": "Only that it has Size()",
+    "c": "How deep it sits in the tree",
+    "answer": "b",
+    "why": "Files and folders share one interface, so the explorer calls Size() and each item works out the rest."
+  }
+}

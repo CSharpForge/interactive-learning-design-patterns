@@ -1,0 +1,102 @@
+{
+  "title": "Flyweight",
+  "body": "A game draws a forest of thousands of trees, but only three kinds. Give every tree its own copy of the heavy model, or let trees of a kind share one.",
+  "notice": "Watch the memory tile: copies grow with every tree, while shared kinds stay at a few MB, because a tree only keeps where it stands.",
+  "controls": {
+    "trees": {
+      "label": "Trees in the forest",
+      "options": {
+        "1000": "1,000",
+        "10000": "10,000",
+        "100000": "100,000"
+      }
+    },
+    "share": {
+      "label": "Share tree kinds"
+    }
+  },
+  "steps": {
+    "forest": {
+      "short": "Forest",
+      "title": "Plant {{trees}} trees",
+      "body": "The level needs {{trees}} trees, all oaks, pines or birches. Four of them are shown.",
+      "changed": "Trees to plant: {{trees}}"
+    },
+    "heavy": {
+      "short": "Heavy",
+      "title": "A tree model is heavy",
+      "body": "Say each kind needs about {{kindMb}} MB of mesh and texture. Where a tree stands and how big it is takes only a few bytes.",
+      "changed": "One kind: about {{kindMb}} MB"
+    },
+    "split": {
+      "short": "Split",
+      "title": "Split shared from personal",
+      "body": "TreeKind holds what every oak has in common. Tree holds only what is personal: position, scale and a reference to its kind.",
+      "changed": "Tree: {{bytes}} bytes + a shared kind"
+    },
+    "cache": {
+      "short": "Cache",
+      "title": "Load each kind once",
+      "body": "TreeKinds.Get keeps a dictionary. The first oak loads the files; every later oak gets the same object back.",
+      "changed": "File loads: {{loads}}"
+    },
+    "plant": {
+      "short": "Plant",
+      "title": "Trees point at their kind",
+      "body": "Each tree stores three numbers and a reference. Two oaks far apart use the same TreeKind.",
+      "changed": "Trees: {{trees}}"
+    },
+    "total": {
+      "short": "Total",
+      "title": "About {{mb}} MB for the whole forest",
+      "body": "{{kinds}} kinds of about {{kindMb}} MB, plus {{bytes}} bytes per tree. Adding trees barely moves the total.",
+      "changed": "Memory: about {{mb}} MB"
+    },
+    "why": {
+      "short": "Why",
+      "title": "Share what is the same",
+      "body": "A flyweight lets many objects share the state they have in common, and keeps only what differs in each one.",
+      "changed": "Copies of each model: 1"
+    },
+    "copyEach": {
+      "short": "Copy",
+      "title": "Every tree loads its own model",
+      "body": "Each Tree reads the mesh and texture files when it is created. Two oaks hold two identical copies.",
+      "changed": "File loads: {{loads}}"
+    },
+    "totalHard": {
+      "short": "Total",
+      "title": "About {{mb}} MB",
+      "body": "{{trees}} trees of about {{kindMb}} MB each. Memory grows with every tree you plant, and loading time with it.",
+      "changed": "Memory: about {{mb}} MB"
+    },
+    "whyHard": {
+      "short": "Why",
+      "title": "The same data, copied again and again",
+      "body": "Nothing about a tree's model is personal, yet every tree keeps a copy. Sharing it is the Flyweight pattern.",
+      "changed": "Copies of each model: {{trees}}"
+    }
+  },
+  "deeper": {
+    "book": {
+      "title": "Many objects, little memory",
+      "body": "Head First Design Patterns covers Flyweight among its leftover patterns (appendix A), with a short section on why you would use it. Design Patterns also has a Flyweight entry; we could not check which chapter, so it is not listed here."
+    },
+    "a": {
+      "title": "Shared state must not change",
+      "body": "Every oak uses the same TreeKind, so changing it changes every oak. Keep the shared part read-only, and put anything a single tree may change into Tree."
+    },
+    "b": {
+      "title": ".NET does this for strings",
+      "body": "String.Intern returns the one shared copy of a string from the intern pool, so equal strings can share memory. String literals in your code are shared this way already."
+    }
+  },
+  "quiz": {
+    "q": "In this forest, what does each Tree object keep for itself?",
+    "a": "Its own mesh and texture",
+    "b": "Its position, its scale and a reference to its kind",
+    "c": "A list of every other tree of its kind",
+    "answer": "b",
+    "why": "The heavy, identical part lives in one shared TreeKind; each tree keeps only the few values that are its own."
+  }
+}

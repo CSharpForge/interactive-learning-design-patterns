@@ -289,7 +289,7 @@ function singletonStory(p: Params): Step[] {
     return steps
   }
   push('waitB', 'build', ['running', 'running', 'running'], lineNos(src, 'new(() => new Settings())'))
-  sent.push({ from: 1, to: 0, label: 'same object', kind: 'ok' }, { from: 1, to: 2, label: 'same object', kind: 'ok' })
+  sent.push({ from: 1, to: 0, label: 'Settings #1', kind: 'ok' }, { from: 1, to: 2, label: 'Settings #1', kind: 'ok' })
   instances = 1
   push('same', 'result', ['ok', 'ok', 'ok'], lineNos(src, 'Lazy<Settings> instance'), 'light', 'light')
   sent.push({ from: 0, to: 1, label: 'Theme = dark', kind: 'ok' })

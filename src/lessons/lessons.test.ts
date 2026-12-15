@@ -17,11 +17,11 @@ function combos(l: Lesson): Params[] {
 const has = (key: string) => i18n.exists(key, { lng: 'en' })
 
 describe('lesson registry', () => {
-  it('has unique ids, sequential numbers and 7 lessons in 2 chapters', () => {
+  it('has unique ids, sequential numbers and 14 lessons in 3 chapters', () => {
     expect(new Set(lessons.map((l) => l.id)).size).toBe(lessons.length)
     expect(lessons.map((l) => l.number)).toEqual(lessons.map((_, i) => i + 1))
-    expect(lessons).toHaveLength(7)
-    expect(chapters).toHaveLength(2)
+    expect(lessons).toHaveLength(14)
+    expect(chapters).toHaveLength(3)
   })
 
   it('has English text for every chapter and lesson header', () => {
@@ -176,5 +176,69 @@ describe('what the lessons teach', () => {
   it('the naive singleton makes two instances under a race, Lazy<T> makes one', () => {
     expect(peak(story('singleton', { threadSafe: false }), 'instances')).toBe(2)
     expect(peak(story('singleton', { threadSafe: true }), 'instances')).toBe(1)
+  })
+
+  it('an adapter leaves Checkout untouched; without one every payment call changes', () => {
+    expect(peak(story('adapter', { useAdapter: true }), 'checkoutEdits')).toBe(0)
+    expect(last(story('adapter', { useAdapter: true }), 'newClasses')).toBe(1)
+    expect(peak(story('adapter', { useAdapter: false }), 'checkoutEdits')).toBeGreaterThan(1)
+    expect(code('adapter', { useAdapter: true })).toContain('class LegacyPayAdapter(LegacyPay legacy) : IPayments')
+  })
+
+  it('a bridge needs shapes + renderers classes, pairs need shapes × renderers', () => {
+    for (const shapes of [2, 3, 4]) for (const renderers of [2, 3]) {
+      expect(last(story('bridge', { shapes, renderers, useBridge: true }), 'classes')).toBe(shapes + renderers)
+      expect(last(story('bridge', { shapes, renderers, useBridge: true }), 'addRenderer')).toBe(1)
+      expect(last(story('bridge', { shapes, renderers, useBridge: false }), 'classes')).toBe(shapes * renderers)
+      expect(last(story('bridge', { shapes, renderers, useBridge: false }), 'addRenderer')).toBe(shapes)
+      const pairs = code('bridge', { shapes, renderers, useBridge: false }).trim().split('\n')
+      expect(pairs).toHaveLength(shapes * renderers)
+      const split = code('bridge', { shapes, renderers, useBridge: true })
+      expect(split.match(/ : IRenderer$/gm)).toHaveLength(renderers)
+      expect(split.match(/\) : Shape\(r\)/g)).toHaveLength(shapes)
+    }
+  })
+
+  it('composite sizes add up, and a new kind breaks only the type-checking explorer', () => {
+    expect(last(story('composite', { ask: 'file', useComposite: true }), 'totalKb')).toBe(120)
+    expect(last(story('composite', { ask: 'folder', useComposite: true }), 'totalKb')).toBe(124)
+    expect(last(story('composite', { ask: 'drive', useComposite: true }), 'totalKb')).toBe(1026)
+    expect(peak(story('composite', { ask: 'drive', useComposite: true }), 'sizeCalls')).toBe(7)
+    expect(peak(story('composite', { ask: 'drive', useComposite: true }), 'explorerEdits')).toBe(0)
+    expect(peak(story('composite', { ask: 'drive', useComposite: false }), 'explorerEdits')).toBe(1)
+  })
+
+  it('compressing before encrypting shrinks the file; the other order does not', () => {
+    expect(last(story('decorator', { layers: 'gzipCrypto' }), 'sizeOnDisk')).toBeLessThan(10)
+    expect(last(story('decorator', { layers: 'cryptoGzip' }), 'sizeOnDisk')).toBeGreaterThan(10)
+    expect(last(story('decorator', { layers: 'gzipCrypto' }), 'wrappers')).toBe(2)
+    expect(last(story('decorator', { layers: 'gzipOnly' }), 'wrappers')).toBe(1)
+    const good = code('decorator', { layers: 'gzipCrypto' })
+    expect(good.indexOf('new CryptoStream(file')).toBeLessThan(good.indexOf('new GZipStream(crypto'))
+  })
+
+  it('a facade makes one call per order and spares every screen from a shipping change', () => {
+    for (const screens of [1, 2, 3]) {
+      expect(last(story('facade', { useFacade: true, screens }), 'callsPerOrder')).toBe(1)
+      expect(last(story('facade', { useFacade: true, screens }), 'screenEdits')).toBe(0)
+      expect(last(story('facade', { useFacade: false, screens }), 'callsPerOrder')).toBe(4)
+      expect(last(story('facade', { useFacade: false, screens }), 'screenEdits')).toBe(screens)
+      expect(code('facade', { useFacade: false, screens }).match(/public void Submit/g)).toHaveLength(screens)
+    }
+  })
+
+  it('shared tree kinds keep memory flat; copies grow with every tree', () => {
+    const shared = Number(last(story('flyweight', { trees: '100000', share: true }), 'memory'))
+    const copied = Number(last(story('flyweight', { trees: '1000', share: false }), 'memory'))
+    expect(shared).toBeLessThan(10)
+    expect(copied).toBe(2000)
+    expect(last(story('flyweight', { trees: '100000', share: true }), 'fileLoads')).toBe(6)
+  })
+
+  it('each proxy keeps the interface and does its own job', () => {
+    expect(last(story('proxy', { kind: 'cache' }), 'storeCalls')).toBe(1)
+    expect(last(story('proxy', { kind: 'access' }), 'refused')).toBe(1)
+    expect(last(story('proxy', { kind: 'lazy' }), 'storeCalls')).toBe(2)
+    for (const kind of ['cache', 'access', 'lazy']) expect(code('proxy', { kind })).toMatch(/Reports\(.*\) : IReports/)
   })
 })

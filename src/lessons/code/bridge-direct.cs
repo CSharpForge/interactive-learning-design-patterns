@@ -1,0 +1,12 @@
+public class SvgTriangle { public void Draw() => Console.WriteLine("svg 3 10"); }
+public class CanvasTriangle { public void Draw() => Console.WriteLine("canvas 3 10"); }
+public class PrintTriangle { public void Draw() => Console.WriteLine("print 3 10"); }
+public class SvgSquare { public void Draw() => Console.WriteLine("svg 4 10"); }
+public class CanvasSquare { public void Draw() => Console.WriteLine("canvas 4 10"); }
+public class PrintSquare { public void Draw() => Console.WriteLine("print 4 10"); }
+public class SvgPentagon { public void Draw() => Console.WriteLine("svg 5 10"); }
+public class CanvasPentagon { public void Draw() => Console.WriteLine("canvas 5 10"); }
+public class PrintPentagon { public void Draw() => Console.WriteLine("print 5 10"); }
+public class SvgHexagon { public void Draw() => Console.WriteLine("svg 6 10"); }
+public class CanvasHexagon { public void Draw() => Console.WriteLine("canvas 6 10"); }
+public class PrintHexagon { public void Draw() => Console.WriteLine("print 6 10"); }

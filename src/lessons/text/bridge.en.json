@@ -1,0 +1,112 @@
+{
+  "title": "Bridge",
+  "body": "Shapes must be drawn as SVG, on a canvas or for print. Build a class for every pair, or split shapes and renderers into two lines that meet at one reference.",
+  "notice": "Count the cubes: one class per pair grows as shapes × renderers. With a bridge it is shapes + renderers, and a new output is one class.",
+  "controls": {
+    "shapes": {
+      "label": "Shapes"
+    },
+    "renderers": {
+      "label": "Renderers"
+    },
+    "useBridge": {
+      "label": "Use a bridge"
+    }
+  },
+  "steps": {
+    "start": {
+      "short": "Start",
+      "title": "{{shapes}} shapes, {{renderers}} outputs",
+      "body": "Every shape must be drawable on every output. Shapes and outputs are two separate reasons for the code to change.",
+      "changed": "Combinations: {{mn}}"
+    },
+    "combine": {
+      "short": "Pairs",
+      "title": "A class for every pair",
+      "body": "SvgTriangle, CanvasTriangle, SvgSquare and so on: each pair of shape and output gets its own class. Each cube is one class.",
+      "changed": "Classes to write: {{mn}}"
+    },
+    "count": {
+      "short": "Count",
+      "title": "{{shapes}} × {{renderers}} = {{mn}}",
+      "body": "The count is shapes times outputs. A bridge would need {{sum}}: shapes plus outputs.",
+      "changed": "Classes: {{mn}} · with a bridge: {{sum}}"
+    },
+    "addHard": {
+      "short": "Add",
+      "title": "A new output costs {{shapes}} classes",
+      "body": "To add one more output, every shape needs one more class. The next shape costs one class per output.",
+      "changed": "Classes for one more output: {{shapes}}"
+    },
+    "copies": {
+      "short": "Copies",
+      "title": "One fix, many classes",
+      "body": "How a square is drawn is copied in every Square class. Fixing it means finding and changing all {{renderers}} of them.",
+      "changed": "Copies of each shape: {{renderers}}"
+    },
+    "whyHard": {
+      "short": "Why",
+      "title": "Two reasons to change, tangled",
+      "body": "When one class hierarchy has to cover two independent things, the classes multiply. Split them, and each side grows on its own.",
+      "changed": "Growth: shapes × outputs"
+    },
+    "split": {
+      "short": "Split",
+      "title": "Two hierarchies, one reference",
+      "body": "Shape holds an IRenderer. That reference is the bridge: shapes on one side, renderers on the other.",
+      "changed": "Shape → IRenderer"
+    },
+    "shapesStep": {
+      "short": "Shapes",
+      "title": "{{shapes}} shape classes",
+      "body": "Each shape only knows what it is: a triangle asks for a polygon with 3 sides. It never knows where it is drawn.",
+      "changed": "Classes: {{shapes}}"
+    },
+    "renderersStep": {
+      "short": "Outputs",
+      "title": "{{renderers}} renderer classes",
+      "body": "Each renderer only knows how to draw a polygon on its output. It never knows which shape asked.",
+      "changed": "Classes: {{sum}}"
+    },
+    "draw": {
+      "short": "Draw",
+      "title": "A square on the canvas",
+      "body": "new Square(new CanvasRenderer()).Draw(): the shape is chosen by its class, the output by the object passed in. Any pair works.",
+      "changed": "Call: Polygon(4, 10) on Canvas"
+    },
+    "add": {
+      "short": "Add",
+      "title": "A new output is one class",
+      "body": "A new renderer implements IRenderer and every shape can use it at once. A new shape is also one class.",
+      "changed": "Classes for one more output: 1"
+    },
+    "why": {
+      "short": "Why",
+      "title": "Let both sides vary on their own",
+      "body": "A bridge separates what something is from how it is carried out, so each side can change and grow without the other.",
+      "changed": "Growth: shapes + outputs"
+    }
+  },
+  "deeper": {
+    "book": {
+      "title": "Separate the two sides",
+      "body": "Design Patterns covers Bridge in its chapter on structural patterns (chapter 4); its Adapter entry says Bridge looks like an object adapter but has another aim: separating an interface from its implementation so each can vary independently. Head First Design Patterns covers Bridge among its leftover patterns (appendix A), with a short section on why you would use it."
+    },
+    "a": {
+      "title": "Bridge or adapter?",
+      "body": "An adapter is usually added later, to make two existing things fit. A bridge is planned up front, so two parts can grow apart from the start. The code can look alike; the intent differs."
+    },
+    "b": {
+      "title": "The same idea in .NET",
+      "body": "Logging in .NET works this way: your code writes to an ILogger, and providers decide where the messages go. New providers plug in without new kinds of logger."
+    }
+  },
+  "quiz": {
+    "q": "There are 4 shapes and 3 outputs. How many classes does a bridge need?",
+    "a": "7",
+    "b": "12",
+    "c": "3",
+    "answer": "a",
+    "why": "With a bridge you write one class per shape and one per output: 4 + 3 = 7. A class per pair would need 4 × 3 = 12."
+  }
+}

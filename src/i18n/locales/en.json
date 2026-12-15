@@ -62,7 +62,8 @@
     "fleet": "Isometric map of one object connected to several others, with lanes showing which ones it uses.",
     "sequence": "Diagram of objects or threads, with arrows showing the calls they make to each other.",
     "stack": "Stack of slabs, one per layer.",
-    "chart": "Chart of a measurement against load."
+    "chart": "Chart of a measurement against load.",
+    "tree": "Outline of a tree of objects: each row is one object, indented under the one that contains it."
   },
   "chart": {
     "load": "Load (% of capacity)",
@@ -87,7 +88,22 @@
     "clones": "Clones",
     "protoBuffs": "Buffs on the prototype",
     "instances": "Instances",
-    "callers": "Callers"
+    "callers": "Callers",
+    "addRenderer": "Classes for one more output",
+    "sizeCalls": "Items asked",
+    "totalKb": "Total size (KB)",
+    "explorerEdits": "Edits to Explorer",
+    "wrappers": "Wrappers",
+    "sizeOnDisk": "Size on disk (KB)",
+    "callsPerOrder": "Calls per order",
+    "classesKnown": "Classes a screen knows",
+    "screenEdits": "Screens to edit",
+    "trees": "Trees",
+    "memory": "Memory",
+    "fileLoads": "File loads",
+    "storeCalls": "Calls to the store",
+    "waitMs": "Wait",
+    "refused": "Refused"
   },
   "units": {
     "none": "—",
@@ -149,7 +165,37 @@
     "clone": "Clone",
     "threadA": "Thread A",
     "settings": "Settings",
-    "threadB": "Thread B"
+    "threadB": "Thread B",
+    "adapter": "Adapter",
+    "legacy": "LegacyPay",
+    "shapes": "Shapes",
+    "svg": "SVG",
+    "canvas": "Canvas",
+    "print": "Print",
+    "drive": "Drive",
+    "docs": "Docs",
+    "report1": "report.pdf",
+    "notes": "notes.txt",
+    "photos": "Photos",
+    "cat": "cat.jpg",
+    "readme": "readme.txt",
+    "shortcut": "Shortcut",
+    "yourCode": "Your code",
+    "gzip": "GZipStream",
+    "crypto": "CryptoStream",
+    "file": "FileStream",
+    "facade": "Order facade",
+    "screens": "Order screens",
+    "inventory": "Inventory",
+    "payments": "Payments",
+    "shipping": "Shipping",
+    "mailer": "Mailer",
+    "kinds": "Tree kinds",
+    "disk": "Disk",
+    "treeN": "Tree",
+    "dashboard": "Dashboard",
+    "proxy": "Proxy",
+    "store": "Report store"
   },
   "chips": {
     "code": "{{s}}",
@@ -168,7 +214,13 @@
     "sharesList": "shares the list",
     "ownList": "own list",
     "sees": "theme: {{theme}}",
-    "instances": "instances: {{n}}"
+    "instances": "instances: {{n}}",
+    "shapes": "shapes: {{n}}",
+    "kb": "{{n}} KB",
+    "screens": "screens: {{n}}",
+    "mb": "about {{n}} MB",
+    "kinds": "kinds: {{n}}",
+    "changed": "data changed"
   },
   "chapters": {
     "why": {
@@ -178,6 +230,10 @@
     "creating": {
       "title": "Creating objects",
       "blurb": "Five ways to create objects without tying your code to concrete classes: factory method, abstract factory, builder, prototype and singleton."
+    },
+    "composing": {
+      "title": "Composing objects",
+      "blurb": "Seven ways to fit objects together: translate, separate, nest, wrap, simplify, share and stand in."
     }
   },
   "deeper": {

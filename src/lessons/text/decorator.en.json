@@ -1,0 +1,106 @@
+{
+  "title": "Decorator",
+  "body": "A log file should be compressed and encrypted before it is saved. Wrap one stream in another, change the order, and see what lands on disk.",
+  "notice": "Each wrapper adds one job and keeps the same Stream interface, so your code writes the same way whatever is stacked below. The order matters: compress before you encrypt.",
+  "controls": {
+    "layers": {
+      "label": "Wrap the file in",
+      "options": {
+        "gzipCrypto": "Compress, then encrypt",
+        "cryptoGzip": "Encrypt, then compress",
+        "gzipOnly": "Compress only",
+        "cryptoOnly": "Encrypt only"
+      }
+    }
+  },
+  "steps": {
+    "write": {
+      "short": "Write",
+      "title": "Save about {{raw}} KB of log text",
+      "body": "Your code has a log in memory and wants it on disk, smaller and unreadable to anyone without the key.",
+      "changed": "To save: about {{raw}} KB"
+    },
+    "base": {
+      "short": "File",
+      "title": "Start with a plain file stream",
+      "body": "File.Create gives a stream that writes bytes straight to disk. On its own it neither compresses nor encrypts.",
+      "changed": "Bottom layer: FileStream"
+    },
+    "wrapCrypto": {
+      "short": "Encrypt",
+      "title": "Wrap it in a CryptoStream",
+      "body": "CryptoStream is a Stream too. It takes the stream below it, encrypts every byte written to it, and passes the result down.",
+      "changed": "Wrappers: +1 (encrypt)"
+    },
+    "wrapGzip": {
+      "short": "Compress",
+      "title": "Wrap it in a GZipStream",
+      "body": "GZipStream is also a Stream. It compresses what it is given and writes the smaller result to the stream it wraps.",
+      "changed": "Wrappers: +1 (compress)"
+    },
+    "flow": {
+      "short": "Flow",
+      "title": "One Write call, every layer works",
+      "body": "Your code calls Write once on the outermost stream. Each layer does its job and hands the bytes to the next one down.",
+      "changed": "Bytes flow top to bottom"
+    },
+    "resultGood": {
+      "short": "Result",
+      "title": "About {{disk}} KB, and unreadable",
+      "body": "Text compresses well, so about {{raw}} KB shrank to about {{disk}} KB, and then that was encrypted. Small and safe.",
+      "changed": "On disk: about {{disk}} KB"
+    },
+    "resultBad": {
+      "short": "Result",
+      "title": "Still about {{disk}} KB",
+      "body": "Encrypted bytes look random, so the compressor finds nothing to shrink. In our test, the file came out slightly larger than the log itself.",
+      "changed": "On disk: about {{disk}} KB"
+    },
+    "resultGzip": {
+      "short": "Result",
+      "title": "Small, but anyone can read it",
+      "body": "The file is about {{disk}} KB, but anyone who opens it can unzip it and read the log. One wrapper is missing.",
+      "changed": "On disk: about {{disk}} KB, not encrypted"
+    },
+    "resultCrypto": {
+      "short": "Result",
+      "title": "Safe, but full size",
+      "body": "The file is encrypted, but still about {{disk}} KB. Add a compressing wrapper above the encryption to shrink it.",
+      "changed": "On disk: about {{disk}} KB, encrypted"
+    },
+    "same": {
+      "short": "Same",
+      "title": "Every layer is a Stream",
+      "body": "Each variable is typed Stream. Your code cannot tell whether it writes to a file, a compressor or a whole stack, and it does not need to.",
+      "changed": "Interface your code sees: Stream"
+    },
+    "why": {
+      "short": "Why",
+      "title": "Add jobs by wrapping, not by subclassing",
+      "body": "A decorator wraps an object, keeps its interface and adds one job. Stack them in any order you choose, at run time, without a class for each mix.",
+      "changed": "Classes for each mix: 0"
+    }
+  },
+  "deeper": {
+    "book": {
+      "title": "Wrap to add, keep the interface",
+      "body": "Design Patterns covers Decorator in its chapter on structural patterns (chapter 4); its Adapter entry says a decorator adds to another object without changing its interface and can be nested. Head First Design Patterns (chapter 3) starts from the Open-Closed Principle, builds a drink order out of decorators, defines the pattern, and then shows Java's I/O classes as real-world decorators."
+    },
+    "a": {
+      "title": ".NET streams are built this way",
+      "body": "Microsoft Learn's page on composing streams describes base streams, which talk to a store such as a file, and pass-through streams, which you attach on top of them. GZipStream and CryptoStream are pass-through streams."
+    },
+    "b": {
+      "title": "Why the order matters",
+      "body": "Compression finds repeated patterns. Good encryption removes every pattern. So compress first: in our test, about 19 KB of log became about 4 KB that way, and stayed about 19 KB the other way round."
+    }
+  },
+  "quiz": {
+    "q": "Why can your code write to a GZipStream the same way it writes to a file?",
+    "a": "GZipStream inherits from FileStream",
+    "b": "Both are a Stream: the decorator keeps the interface of what it wraps",
+    "c": "GZipStream copies the file into memory first",
+    "answer": "b",
+    "why": "A decorator has the same interface as the object it wraps, so callers use it exactly as they would the original."
+  }
+}

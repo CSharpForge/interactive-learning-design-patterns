@@ -1,0 +1,100 @@
+{
+  "title": "Adapter",
+  "body": "Checkout pays through IPayments, but the new payment library speaks a different language. See one small class translate, or watch Checkout change instead.",
+  "notice": "With an adapter, the mismatch is fixed in one place and Checkout never changes. Without it, every call in Checkout has to learn the new library.",
+  "controls": {
+    "useAdapter": {
+      "label": "Use an adapter"
+    }
+  },
+  "steps": {
+    "need": {
+      "short": "Need",
+      "title": "Checkout pays through IPayments",
+      "body": "Checkout was written against IPayments: Charge(amount), in euros. Three of its methods take money that way.",
+      "changed": "Checkout expects: Charge(decimal)"
+    },
+    "mismatch": {
+      "short": "Mismatch",
+      "title": "The new library does not fit",
+      "body": "The shop switches to LegacyPay, a library it cannot change. It offers MakePayment(cents, currency): whole cents and a currency code, not a decimal amount.",
+      "changed": "Library offers: MakePayment(int, string)"
+    },
+    "wrap": {
+      "short": "Wrap",
+      "title": "Write one adapter",
+      "body": "LegacyPayAdapter implements IPayments and holds a LegacyPay. To Checkout it looks like any other payment service.",
+      "changed": "New classes: 1"
+    },
+    "call": {
+      "short": "Call",
+      "title": "Checkout calls Charge(19.99)",
+      "body": "Checkout makes the same call it always made. It has no idea a different library sits behind it.",
+      "changed": "Call: Charge(19.99)"
+    },
+    "translate": {
+      "short": "Translate",
+      "title": "The adapter translates the call",
+      "body": "It turns 19.99 euros into 1999 cents, adds the currency code and calls MakePayment. All the translation lives in this one method.",
+      "changed": "Sent on: MakePayment(1999, \"EUR\")"
+    },
+    "paid": {
+      "short": "Paid",
+      "title": "Paid, and Checkout is untouched",
+      "body": "The order is paid. Only the line that builds Checkout names the adapter; Checkout itself did not change.",
+      "changed": "Edits to Checkout: 0"
+    },
+    "why": {
+      "short": "Why",
+      "title": "Translate at the edge",
+      "body": "An adapter converts one interface into the one the client expects, so classes that do not fit can still work together.",
+      "changed": "Mismatch handled in: 1 class"
+    },
+    "rewrite": {
+      "short": "Rewrite",
+      "title": "Checkout learns the library",
+      "body": "With no adapter, each of the three payment methods in Checkout must convert to cents and add \"EUR\" itself.",
+      "changed": "Edits to Checkout: 3"
+    },
+    "callDirect": {
+      "short": "Call",
+      "title": "Checkout calls MakePayment directly",
+      "body": "It works. But the conversion is now copied into three places inside Checkout.",
+      "changed": "Call: MakePayment(1999, \"EUR\")"
+    },
+    "again": {
+      "short": "Again",
+      "title": "The library changes again",
+      "body": "When the next provider arrives, or this one changes its method, the same three places in Checkout must be found and edited again.",
+      "changed": "Edits to Checkout so far: 6"
+    },
+    "whyHard": {
+      "short": "Why",
+      "title": "The mismatch leaked inside",
+      "body": "Without a translator at the edge, the foreign interface spreads through the class that uses it. An adapter keeps it in one place.",
+      "changed": "Mismatch handled in: every call"
+    }
+  },
+  "deeper": {
+    "book": {
+      "title": "Convert the interface",
+      "body": "Design Patterns (chapter 4, in its free excerpt) gives Adapter the intent of converting a class's interface into the one clients expect, so classes with incompatible interfaces can work together; it also calls the pattern Wrapper, and its related patterns contrast it with Bridge, Decorator and Proxy. Head First Design Patterns (chapter 7) builds an adapter, explains object and class adapters, then defines the pattern."
+    },
+    "a": {
+      "title": "Object adapter or class adapter",
+      "body": "Our LegacyPayAdapter holds a LegacyPay: an object adapter. A class adapter would subclass the library instead. The book notes that a class adapter commits to one concrete class, so it cannot adapt that class and all its subclasses."
+    },
+    "b": {
+      "title": "Adapters you already use",
+      "body": "Any small class that wraps a third-party client behind your own interface is an adapter. It is also the natural place to put a test fake in front of a library you do not own."
+    }
+  },
+  "quiz": {
+    "q": "What does an adapter change?",
+    "a": "The behaviour of the class it wraps",
+    "b": "The interface the client sees, so it matches what the client expects",
+    "c": "How many objects the client creates",
+    "answer": "b",
+    "why": "An adapter keeps the wrapped class as it is and translates calls from the interface the client expects into the one the class offers."
+  }
+}

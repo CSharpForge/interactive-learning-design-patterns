@@ -40,6 +40,16 @@ export const READING: Record<string, Reading[]> = {
   'builder': [{ book: 'gof', chapter: 3 }, { book: 'hf', chapter: 'A' }],
   'prototype': [{ book: 'gof', chapter: 3 }, { book: 'hf', chapter: 'A' }],
   'singleton': [{ book: 'gof', chapter: 3 }, { book: 'hf', chapter: 5 }],
+  // Chapter 4 placement: the free Adapter excerpt (structural) cites Bridge (151), Decorator (175) and Proxy (207), and the
+  // Chain of Responsibility excerpt (chapter 5) cites Composite (163); all sit between Adapter and chapter 5.
+  'adapter': [{ book: 'gof', chapter: 4, url: "https://www.informit.com/articles/article.aspx?p=1398600" }, { book: 'hf', chapter: 7 }],
+  'bridge': [{ book: 'gof', chapter: 4 }, { book: 'hf', chapter: 'A' }],
+  'composite': [{ book: 'gof', chapter: 4 }, { book: 'hf', chapter: 9 }],
+  'decorator': [{ book: 'gof', chapter: 4 }, { book: 'hf', chapter: 3 }],
+  // Facade and Flyweight: no source we could reach shows their Design Patterns chapter, so only Head First is listed.
+  'facade': [{ book: 'hf', chapter: 7 }],
+  'flyweight': [{ book: 'hf', chapter: 'A' }],
+  'proxy': [{ book: 'gof', chapter: 4 }, { book: 'hf', chapter: 11 }],
 }
 
 /** Lessons no book on the list covers, and why; they rest on their official page instead. */
@@ -50,4 +60,5 @@ export const SOURCES: Record<string, Source[]> = {
   'interface': [{ label: "Microsoft Learn: Interfaces - define behavior for multiple types", url: "https://learn.microsoft.com/dotnet/csharp/fundamentals/types/interfaces" }],
   'prototype': [{ label: "Microsoft Learn: Object.MemberwiseClone method", url: "https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone" }],
   'singleton': [{ label: "Microsoft Learn: Lazy initialization", url: "https://learn.microsoft.com/dotnet/framework/performance/lazy-initialization" }],
+  'decorator': [{ label: "Microsoft Learn: Compose streams", url: "https://learn.microsoft.com/dotnet/standard/io/composing-streams" }],
 }
