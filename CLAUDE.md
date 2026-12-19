@@ -33,7 +33,7 @@ one topic, short visual lessons, original content). Only app-specific notes live
   add `lessons/text/<id>.en.json` and `.ar.json`. `npm test` tells you exactly which keys are missing.
 - Lint is ESLint on purpose: `oxlint` crashes on CPUs without AVX2. TypeScript is pinned to 6.0.x
   because typescript-eslint does not support 7 yet.
-- Deploy: see the runbook in `../CLAUDE.md` (container `ila-design-patterns` on 192.168.0.200 behind NPM).
+- Deploy: `./deploy.sh` (CI builds the image, the shared script in CSharpForge/app-deploy runs container `ila-design-patterns` on 192.168.0.200 behind NPM; `--rollback`, `--status`). Runbook: `../CLAUDE.md`.
 
 ## Books
 Lessons are based on: Design Patterns (Gamma, Helm, Johnson, Vlissides, 1994) and Head First Design Patterns
