@@ -22,6 +22,12 @@ describe('App', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Program to an interface' })).toBeTruthy()
   })
 
+  it('gives the code listing a role that may carry its name', () => {
+    window.history.replaceState(null, '', '/lessons/5/')
+    render(<App />)
+    expect(screen.getAllByRole('group', { hidden: true, name: 'C# code for this lesson' }).length).toBeGreaterThan(0)
+  })
+
   it('filters lessons with the search box', () => {
     render(<App />)
     const box = screen.getByRole('searchbox')
